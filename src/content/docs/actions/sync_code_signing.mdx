@@ -32,11 +32,11 @@ More information: https://docs.fastlane.tools/actions/match/
 
 ## Parameters & Options
 
-Total options available: **59**
+Total options available: **63**
 
 | Key | Type | Env Variable | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| `type` | `String` | `MATCH_TYPE` | `development` | **Yes** | Define the profile type, can be appstore, adhoc, development, enterprise, developer_id, mac_installer_distribution, developer_id_installer |
+| `type` | `String` | `MATCH_TYPE` | `development` | **Yes** | Define the profile type, can be appstore, adhoc, development, enterprise, developer_id, mac_installer_distribution, developer_id_installer, pass_type_id |
 | `additional_cert_types` | `Array` | `MATCH_ADDITIONAL_CERT_TYPES` | `-` | No | Create additional cert types needed for macOS installers (valid values: mac_installer_distribution, developer_id_installer) |
 | `readonly` | `Fastlane::Boolean` | `MATCH_READONLY` | `false` | **Yes** | Only fetch existing certificates and profiles, don't generate new ones |
 | `generate_apple_certs` | `Fastlane::Boolean` | `MATCH_GENERATE_APPLE_CERTS` | `true` | **Yes** | Create a certificate type for Xcode 11 and later (Apple Development or Apple Distribution) |
@@ -81,6 +81,7 @@ Total options available: **59**
 | `certificate_id` | `String` | `MATCH_CERTIFICATE_ID` | `-` | No | Select certificate by id. Useful if multiple certificates are stored in one place |
 | `force_for_new_certificates` | `Fastlane::Boolean` | `MATCH_FORCE_FOR_NEW_CERTIFICATES` | `false` | **Yes** | Renew the provisioning profiles if the certificate count on the developer portal has changed. Works only for the 'development' provisioning profile type. Requires 'include_all_certificates' option to be 'true' |
 | `renew_expired_certs` | `Fastlane::Boolean` | `MATCH_RENEW_EXPIRED_CERTS` | `false` | **Yes** | Automatically renew expired certificates. Note: to renew `developer_id` and `developer_id_installer` certificates you must log in with the Account Holder account by using username and password; App Store Connect API key doesn't work in this case. The expired certificate is removed from the match storage and a new one is created, but the old certificate is not revoked on the Apple Developer Portal — run `fastlane match nuke` if you need to free up certificate slots |
+| `renew_certs_days_before_expiry` | `Integer` | `MATCH_RENEW_CERTS_DAYS_BEFORE_EXPIRY` | `0` | **Yes** | With `renew_expired_certs`, also renew a certificate that expires within this many days |
 | `skip_confirmation` | `Fastlane::Boolean` | `MATCH_SKIP_CONFIRMATION` | `false` | **Yes** | Disables confirmation prompts during nuke, answering them with yes |
 | `safe_remove_certs` | `Fastlane::Boolean` | `MATCH_SAFE_REMOVE_CERTS` | `false` | **Yes** | Remove certs from repository during nuke without revoking them on the developer portal |
 | `skip_docs` | `Fastlane::Boolean` | `MATCH_SKIP_DOCS` | `false` | **Yes** | Skip generation of a README.md for the created git repository |
@@ -92,6 +93,9 @@ Total options available: **59**
 | `skip_certificate_matching` | `Fastlane::Boolean` | `MATCH_SKIP_CERTIFICATE_MATCHING` | `false` | No | Set to true if there is no access to Apple developer portal but there are certificates, keys and profiles provided. Only works with match import action |
 | `output_path` | `String` | `MATCH_OUTPUT_PATH` | `-` | No | Path in which to export certificates, key and profile |
 | `skip_set_partition_list` | `Fastlane::Boolean` | `MATCH_SKIP_SET_PARTITION_LIST` | `false` | **Yes** | Skips setting the partition list (which can sometimes take a long time). Setting the partition list is usually needed to prevent Xcode from prompting to allow a cert to be used for signing |
+| `import_certificate_file_path` | `String` | `MATCH_IMPORT_CERTIFICATE_FILE_PATH` | `-` | No | File path of the certificate (.cer) to be imported. Only works with match import action |
+| `import_certificate_private_key_file_path` | `String` | `MATCH_IMPORT_CERTIFICATE_PRIVATE_KEY_FILE_PATH` | `-` | No | File path of the certificate's private key (.p12) to be imported. Only works with match import action |
+| `import_provisioning_profile_file_path` | `String` | `MATCH_IMPORT_PROVISIONING_PROFILE_FILE_PATH` | `-` | No | File path of the provisioning profile (.mobileprovision or .provisionprofile) to be imported. Only works with match import action |
 | `force_legacy_encryption` | `Fastlane::Boolean` | `MATCH_FORCE_LEGACY_ENCRYPTION` | `false` | **Yes** | Force encryption to use legacy cbc algorithm for backwards compatibility with older match versions |
 | `offline_profile` | `Fastlane::Boolean` | `MATCH_OFFLINE_PROFILE` | `false` | **Yes** | Enable profile with 'Offline Support' (7 day validity). Requires Apple ID login, not supported with App Store Connect API key authentication |
 | `verbose` | `Fastlane::Boolean` | `MATCH_VERBOSE` | `false` | **Yes** | Print out extra information and all commands |

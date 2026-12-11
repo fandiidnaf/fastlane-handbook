@@ -1,7 +1,7 @@
 {
-  "fastlane_version": "2.242.0",
-  "extracted_at": "2026-12-10T17:42:06Z",
-  "total_capabilities": 59,
+  "fastlane_version": "2.243.0",
+  "extracted_at": "2026-12-11T18:57:29Z",
+  "total_capabilities": 61,
   "capabilities": [
     {
       "constant": "ACCESS_WIFI_INFORMATION",
@@ -101,43 +101,43 @@
     },
     {
       "constant": "DRIVERKIT",
-      "value": "DRIVERKIT",
+      "value": "DRIVERKIT_PUBLIC",
       "description": "DriverKit user-space hardware driver execution",
       "settings": "Apple Special Approval Required"
     },
     {
       "constant": "DRIVERKIT_ENDPOINT_SECURITY",
-      "value": "DRIVERKIT_ENDPOINT_SECURITY",
+      "value": "DRIVERKIT_ENDPOINT_SECURITY_PUB",
       "description": "Endpoint Security client extension driver",
       "settings": "Apple Special Approval Required"
     },
     {
       "constant": "DRIVERKIT_HID",
-      "value": "DRIVERKIT_HID",
+      "value": "DRIVERKIT_TRANSPORT_HID_PUB",
       "description": "Human Interface Device (HID) driver",
       "settings": "Apple Special Approval Required"
     },
     {
       "constant": "DRIVERKIT_HID_DEVICE",
-      "value": "DRIVERKIT_HID_DEVICE",
+      "value": "DRIVERKIT_FAMILY_HIDDEVICE_PUB",
       "description": "HID USB/PCIe hardware device access",
       "settings": "Apple Special Approval Required"
     },
     {
       "constant": "DRIVERKIT_HID_EVENT_SERVICE",
-      "value": "DRIVERKIT_HID_EVENT_SERVICE",
+      "value": "DRIVERKIT_FAMILY_HIDEVENTSERVICE_PUB",
       "description": "HID Event Service custom event dispatch",
       "settings": "Apple Special Approval Required"
     },
     {
       "constant": "DRIVERKIT_NETWORKING",
-      "value": "DRIVERKIT_NETWORKING",
+      "value": "DRIVERKIT_FAMILY_NETWORKING_PUB",
       "description": "Network interface Ethernet driver",
       "settings": "Apple Special Approval Required"
     },
     {
       "constant": "DRIVERKIT_SERIAL",
-      "value": "DRIVERKIT_SERIAL",
+      "value": "DRIVERKIT_FAMILY_SERIAL_PUB",
       "description": "Serial / USB-UART communications driver",
       "settings": "Apple Special Approval Required"
     },
@@ -218,6 +218,18 @@
       "value": "ICLOUD",
       "description": "iCloud Key-Value Storage & CloudKit database",
       "settings": "`ICLOUD_VERSION`"
+    },
+    {
+      "constant": "INCREASED_MEMORY_LIMIT",
+      "value": "INCREASED_MEMORY_LIMIT",
+      "description": "Increased Memory Limit (Auto-detected from Upstream)",
+      "settings": "None / Refer to Apple Developer documentation"
+    },
+    {
+      "constant": "INCREASED_MEMORY_LIMIT_DEBUGGING",
+      "value": "INCREASED_MEMORY_LIMIT_DEBUGGING",
+      "description": "Increased Memory Limit Debugging (Auto-detected from Upstream)",
+      "settings": "None / Refer to Apple Developer documentation"
     },
     {
       "constant": "INTER_APP_AUDIO",

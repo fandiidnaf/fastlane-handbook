@@ -50,7 +50,7 @@ Total options available: **56**
 | `skip_package_pkg` | `Fastlane::Boolean` | `GYM_SKIP_PACKAGE_PKG` | `false` | **Yes** | Should we skip packaging the pkg? |
 | `include_symbols` | `Fastlane::Boolean` | `GYM_INCLUDE_SYMBOLS` | `-` | No | Should the ipa file include symbols? |
 | `include_bitcode` | `Fastlane::Boolean` | `GYM_INCLUDE_BITCODE` | `-` | No | Should the ipa file include bitcode? |
-| `export_method` | `String` | `GYM_EXPORT_METHOD` | `-` | No | Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application |
+| `export_method` | `String` | `GYM_EXPORT_METHOD` | `-` | No | Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application, and since Xcode 16: app-store-connect, release-testing and debugging |
 | `export_options` | `Hash` | `GYM_EXPORT_OPTIONS` | `-` | No | Path to an export options plist or a hash with export options. Use 'xcodebuild -help' to print the full set of available options |
 | `export_xcargs` | `String` | `GYM_EXPORT_XCARGS` | `-` | No | Pass additional arguments to xcodebuild for the package phase. Be sure to quote the setting names and values e.g. OTHER_LDFLAGS="-ObjC -lstdc++" |
 | `skip_build_archive` | `Fastlane::Boolean` | `GYM_SKIP_BUILD_ARCHIVE` | `-` | No | Export ipa from previously built xcarchive. Uses archive_path as source |
@@ -86,7 +86,7 @@ Total options available: **56**
 | `cloned_source_packages_path` | `String` | `GYM_CLONED_SOURCE_PACKAGES_PATH` | `-` | No | Sets a custom path for Swift Package Manager dependencies |
 | `package_cache_path` | `String` | `GYM_PACKAGE_CACHE_PATH` | `-` | No | Sets a custom package cache path for Swift Package Manager dependencies |
 | `skip_package_dependencies_resolution` | `Fastlane::Boolean` | `GYM_SKIP_PACKAGE_DEPENDENCIES_RESOLUTION` | `false` | **Yes** | Skips resolution of Swift Package Manager dependencies |
-| `disallow_xcodebuild_settings_lookup` | `Fastlane::Boolean` | `GYM_DISALLOW_XCODEBUILD_SETTINGS_LOOKUP` | `false` | **Yes** | Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually |
+| `disallow_xcodebuild_settings_lookup` | `Fastlane::Boolean` | `GYM_DISALLOW_XCODEBUILD_SETTINGS_LOOKUP` | `false` | **Yes** | Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error says what to set instead |
 | `disable_package_automatic_updates` | `Fastlane::Boolean` | `GYM_DISABLE_PACKAGE_AUTOMATIC_UPDATES` | `false` | **Yes** | Prevents packages from automatically being resolved to versions other than those recorded in the `Package.resolved` file. This translates in the option `-disableAutomaticPackageResolution` being passed to xcodebuild |
 | `skip_package_repository_fetches` | `Fastlane::Boolean` | `GYM_SKIP_PACKAGE_REPOSITORY_FETCHES` | `false` | **Yes** | Skips updating package dependencies from their remote. This translates in the option `-skipPackageUpdates` being passed to xcodebuild |
 | `use_system_scm` | `Fastlane::Boolean` | `GYM_USE_SYSTEM_SCM` | `false` | No | Lets xcodebuild use system's scm configuration |
@@ -103,6 +103,7 @@ This action writes the following values to `Actions.lane_context[SharedValues::.
 | `SharedValues::PKG_OUTPUT_PATH` | The path to the newly generated pkg file |
 | `SharedValues::DSYM_OUTPUT_PATH` | The path to the dSYM files |
 | `SharedValues::XCODEBUILD_ARCHIVE` | The path to the xcodebuild archive |
+| `SharedValues::GYM_BUILD_TIME` | The seconds xcodebuild spent archiving or building (nil with skip_build_archive) |
 
 ## Examples
 

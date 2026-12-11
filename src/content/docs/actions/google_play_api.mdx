@@ -1,0 +1,84 @@
+---
+title: "google_play_api"
+description: "Send one Google Play Developer API request and return Google's JSON response"
+---
+
+<div class="action-metadata-card">
+  <div class="metadata-row">
+    <span class="platform-chip chip-android">
+      <span class="chip-icon"><svg class="platform-svg-inline android-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.997-3.459a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4111 13.8533 8.0834 12 8.0834s-3.5902.3277-5.1365.8664L4.8412 5.4469a.4161.4161 0 10-.7197.4155l1.997 3.459C2.6876 11.2613.4167 15.311.4167 20h23.1666c0-4.689-2.2709-8.7387-5.7013-10.6786"/></svg></span>
+      <span class="chip-label">Android Dedicated</span>
+    </span>
+    <span class="category-badge">Category: <code>misc</code></span>
+    <a href="/fastlane-handbook/actions-by-platform/#android" class="catalog-link">Platform Catalog &rarr;</a>
+  </div>
+  <div class="audience-row">
+    <span class="audience-label">Target Audience:</span>
+    <span class="audience-text">Native Android developers (Gradle, Google Play Store, Screengrab, Keystore)</span>
+  </div>
+</div>
+
+<div class="community-disclaimer">
+  <strong>Community Action Reference</strong>: Inspected directly from Fastlane core ruby gem definitions.
+</div>
+
+**Supported Platforms:** `android`
+
+> Send one Google Play Developer API request and return Google's JSON response
+
+## Details
+
+Calls any Google Play Developer API endpoint, including those _supply_ has no option for. Uses `json_key` or `json_key_data`, else Application Default Credentials. File uploads (APK, AAB, images) are not supported. The same request is available from the command line as `fastlane supply api`.
+
+## Parameters & Options
+
+Total options available: **8**
+
+| Key | Type | Env Variable | Default | Required | Description |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| `http_method` | `String` | `-` | `GET` | **Yes** | The HTTP method: GET, POST, PUT, PATCH or DELETE |
+| `path` | `String` | `-` | `-` | **Yes** | The request path with its query, e.g. /androidpublisher/v3/applications/com.example/reviews |
+| `body` | `Hash` | `-` | `-` | No | The JSON request body, for POST, PUT and PATCH |
+| `paginate` | `Fastlane::Boolean` | `-` | `false` | **Yes** | Follow the next page token and return all pages as one response (GET only) |
+| `edit` | `Fastlane::Boolean` | `-` | `false` | **Yes** | Open an edit, send the request with its id in place of &#123;edit&#125; in the path, then delete the edit. Nothing is committed |
+| `error_handlers` | `Hash` | `-` | `&#123;&#125;` | **Yes** | Procs called with the result for error statuses, by status code or '*' for any other; without one, an error status fails the lane |
+| `json_key` | `String` | `SUPPLY_JSON_KEY` | `-` | No | The path to a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google |
+| `json_key_data` | `String` | `SUPPLY_JSON_KEY_DATA` | `-` | No | The raw content of a Google credentials JSON file, used to authenticate with Google |
+
+
+## Examples
+
+```ruby
+reviews = google_play_api(path: "/androidpublisher/v3/applications/com.example/reviews", paginate: true, json_key: "play.json") # reviews[:json]["reviews"]
+```
+
+```ruby
+google_play_api(
+  path: "/androidpublisher/v3/applications/com.example/edits/123",
+  json_key: "play.json",
+  error_handlers: { 404 => proc { |result| UI.message("No such edit") } }
+)
+```
+
+```ruby
+edit = google_play_api(http_method: "POST", path: "/androidpublisher/v3/applications/com.example/edits", json_key: "play.json")
+```
+
+```ruby
+track = google_play_api(path: "/androidpublisher/v3/applications/com.example/edits/{edit}/tracks/production", edit: true, json_key: "play.json") # track[:json]["releases"]
+```
+
+```ruby
+# With a block: several requests in one edit, which is deleted afterwards. Paths are relative to the edit
+google_play_api(path: "/androidpublisher/v3/applications/com.example/edits/{edit}", edit: true, json_key: "play.json") do |edit|
+  releases = edit.get("tracks/production")["releases"]
+  listings = edit.get("listings")["listings"]
+end
+```
+
+
+## Source & Upstream
+
+- **Gem Action**: `google_play_api.rb`
+- **Upstream Source**: [Inspect Ruby Implementation on GitHub](https://github.com/fastlane/fastlane/blob/master/fastlane/lib/fastlane/actions/google_play_api.rb)
+- **Authors**: `lacostej`

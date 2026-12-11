@@ -29,7 +29,7 @@ description: "Convert the Xcode plist log to a JUnit report"
 
 ## Parameters & Options
 
-Total options available: **9**
+Total options available: **10**
 
 | Key | Type | Env Variable | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -42,6 +42,7 @@ Total options available: **9**
 | `force_legacy_xcresulttool` | `Fastlane::Boolean` | `TRAINER_FORCE_LEGACY_XCRESULTTOOL` | `false` | **Yes** | Force the use of the '--legacy' flag for xcresulttool instead of using the new commands |
 | `silent` | `String` | `TRAINER_SILENT` | `false` | **Yes** | Silences all output |
 | `output_remove_retry_attempts` | `String` | `TRAINER_OUTPUT_REMOVE_RETRY_ATTEMPTS` | `false` | **Yes** | Doesn't include retry attempts in the output |
+| `flatten_nested_testsuites` | `Fastlane::Boolean` | `TRAINER_FLATTEN_NESTED_TESTSUITES` | `false` | **Yes** | Write each test target as one &lt;testsuite&gt; instead of nesting a &lt;testsuite&gt; per test suite; the nesting stays in each test case's classname, as the path of Swift type names (e.g. UserTests.RegistrationTests.EmailTests). No effect with force_legacy_xcresulttool, whose report is already flat |
 
 
 

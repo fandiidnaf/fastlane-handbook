@@ -35,7 +35,7 @@ Total options available: **12**
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | `ipa` | `String` | `FL_RESIGN_IPA` | `-` | **Yes** | Path to the ipa file to resign. Optional if you use the _gym_ or _xcodebuild_ action |
 | `signing_identity` | `String` | `FL_RESIGN_SIGNING_IDENTITY` | `-` | **Yes** | Code signing identity to use. e.g. `iPhone Distribution: Luka Mirosevic (0123456789)` |
-| `entitlements` | `String` | `FL_RESIGN_ENTITLEMENTS` | `-` | No | Path to the entitlement file to use, e.g. `myApp/MyApp.entitlements` |
+| `entitlements` | `String` | `FL_RESIGN_ENTITLEMENTS` | `-` | No | Path to the entitlement file to use, e.g. `myApp/MyApp.entitlements`. A hash associating entitlement files to bundle identifiers gives nested applications and app extensions their own |
 | `provisioning_profile` | `String` | `FL_RESIGN_PROVISIONING_PROFILE` | `-` | **Yes** | Path to your provisioning_profile. Optional if you use _sigh_ |
 | `version` | `String` | `FL_RESIGN_VERSION` | `-` | No | Version number to force resigned ipa to use. Updates both `CFBundleShortVersionString` and `CFBundleVersion` values in `Info.plist`. Applies for main app and all nested apps or extensions |
 | `display_name` | `String` | `FL_DISPLAY_NAME` | `-` | No | Display name to force resigned ipa to use |
@@ -68,6 +68,22 @@ resign(
   provisioning_profile: {
     "com.example.awesome-app" => "path/to/profile",
     "com.example.awesome-app.app-extension" => "path/to/app-extension/profile"
+  }
+)
+```
+
+```ruby
+# Nested applications and app extensions can also get their own entitlements
+resign(
+  ipa: "path/to/ipa",
+  signing_identity: "iPhone Distribution: Luka Mirosevic (0123456789)",
+  provisioning_profile: {
+    "com.example.awesome-app" => "path/to/profile",
+    "com.example.awesome-app.app-extension" => "path/to/app-extension/profile"
+  },
+  entitlements: {
+    "com.example.awesome-app" => "path/to/app.entitlements",
+    "com.example.awesome-app.app-extension" => "path/to/app-extension.entitlements"
   }
 )
 ```

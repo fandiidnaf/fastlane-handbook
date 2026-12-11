@@ -33,7 +33,7 @@ The reason for that is that sometimes some of dSYM files are invalid, and we don
 
 ## Parameters & Options
 
-Total options available: **10**
+Total options available: **11**
 
 | Key | Type | Env Variable | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -43,6 +43,7 @@ Total options available: **10**
 | `gsp_path` | `String` | `GOOGLE_SERVICES_INFO_PLIST_PATH` | `-` | No | Path to GoogleService-Info.plist |
 | `app_id` | `String` | `CRASHLYTICS_APP_ID` | `-` | No | Firebase Crashlytics APP ID |
 | `binary_path` | `String` | `FL_UPLOAD_SYMBOLS_TO_CRASHLYTICS_BINARY_PATH` | `-` | No | The path to the upload-symbols file of the Fabric app |
+| `derived_data_path` | `String` | `FL_UPLOAD_SYMBOLS_TO_CRASHLYTICS_DERIVED_DATA_PATH` | `-` | No | The derived data folder to look for upload-symbols in when Crashlytics comes from Swift Package Manager, if not Xcode's |
 | `platform` | `String` | `FL_UPLOAD_SYMBOLS_TO_CRASHLYTICS_PLATFORM` | `ios` | **Yes** | The platform of the app (ios, appletvos, mac) |
 | `dsym_worker_threads` | `Integer` | `FL_UPLOAD_SYMBOLS_TO_CRASHLYTICS_DSYM_WORKER_THREADS` | `1` | No | The number of threads to use for simultaneous dSYM upload |
 | `fail_on_error` | `Fastlane::Boolean` | `FL_UPLOAD_SYMBOLS_TO_CRASHLYTICS_FAIL_ON_ERROR` | `false` | **Yes** | Should the action fail when an upload fails? |

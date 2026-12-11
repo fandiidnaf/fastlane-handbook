@@ -29,7 +29,7 @@ description: "Get the build number of your project"
 ## Details
 
 This action will return the current build number set on your project.
-You first have to set up your Xcode project, if you haven't done it already: [https://developer.apple.com/library/ios/qa/qa1827/_index.html](https://developer.apple.com/library/ios/qa/qa1827/_index.html).
+Set up your Xcode project first, if you haven't already: in your target's Build Settings, set _Current Project Version_ to a number, such as `1`. Apple's setup also sets _Versioning System_ to _Apple Generic_, which this action doesn't need. Run `man agvtool` for details on the tool this action uses. Apple's guide, [QA1827](https://developer.apple.com/library/archive/qa/qa1827/_index.html), is archived and shows older versions of Xcode.
 
 ## Parameters & Options
 

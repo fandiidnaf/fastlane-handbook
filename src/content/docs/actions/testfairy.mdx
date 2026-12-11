@@ -34,13 +34,14 @@ You can retrieve your API key on [your settings page](https://app.testfairy.com/
 
 ## Parameters & Options
 
-Total options available: **18**
+Total options available: **19**
 
 | Key | Type | Env Variable | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | `api_key` | `String` | `FL_TESTFAIRY_API_KEY` | `-` | **Yes** | API Key for TestFairy |
 | `ipa` | `String` | `TESTFAIRY_IPA_PATH` | `-` | No | Path to your IPA file for iOS |
 | `apk` | `String` | `TESTFAIRY_APK_PATH` | `-` | No | Path to your APK file for Android |
+| `aab` | `String` | `TESTFAIRY_AAB_PATH` | `-` | No | Path to your AAB file for Android |
 | `symbols_file` | `String` | `FL_TESTFAIRY_SYMBOLS_FILE` | `-` | No | Symbols mapping file |
 | `upload_url` | `String` | `FL_TESTFAIRY_UPLOAD_URL` | `https://upload.testfairy.com` | No | API URL for TestFairy |
 | `testers_groups` | `Array` | `FL_TESTFAIRY_TESTERS_GROUPS` | `[]` | No | Array of tester groups to be notified |
@@ -81,6 +82,14 @@ testfairy(
 testfairy(
   api_key: "...",
   apk: "../build/app/outputs/apk/qa/release/app-qa-release.apk",
+  comment: "Build #{lane_context[SharedValues::BUILD_NUMBER]}",
+)
+```
+
+```ruby
+testfairy(
+  api_key: "...",
+  aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],
   comment: "Build #{lane_context[SharedValues::BUILD_NUMBER]}",
 )
 ```

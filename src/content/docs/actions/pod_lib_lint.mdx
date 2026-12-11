@@ -32,7 +32,7 @@ Test the syntax of your Podfile by linting the pod against the files of its dire
 
 ## Parameters & Options
 
-Total options available: **20**
+Total options available: **21**
 
 | Key | Type | Env Variable | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -56,6 +56,7 @@ Total options available: **20**
 | `skip_import_validation` | `Fastlane::Boolean` | `FL_POD_LIB_LINT_SKIP_IMPORT_VALIDATION` | `false` | **Yes** | Lint skips validating that the pod can be imported (available since cocoapods &gt;= 1.3) |
 | `skip_tests` | `Fastlane::Boolean` | `FL_POD_LIB_LINT_SKIP_TESTS` | `false` | **Yes** | Lint skips building and running tests during validation (available since cocoapods &gt;= 1.3) |
 | `analyze` | `Fastlane::Boolean` | `FL_POD_LIB_LINT_ANALYZE` | `false` | **Yes** | Validate with the Xcode Static Analysis tool (available since cocoapods &gt;= 1.6.1) |
+| `configuration` | `String` | `FL_POD_LIB_LINT_CONFIGURATION` | `-` | No | Build using the given configuration (if not provided, configuration defaults to Release) (available since cocoapods &gt;= 1.10) |
 
 
 ## Examples

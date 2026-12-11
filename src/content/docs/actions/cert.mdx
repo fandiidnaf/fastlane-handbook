@@ -33,12 +33,13 @@ Use this action to download the latest code signing identity.
 
 ## Parameters & Options
 
-Total options available: **15**
+Total options available: **16**
 
 | Key | Type | Env Variable | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | `development` | `Fastlane::Boolean` | `CERT_DEVELOPMENT` | `false` | **Yes** | Create a development certificate instead of a distribution one |
 | `type` | `String` | `CERT_TYPE` | `-` | No | Create specific certificate type (takes precedence over :development) |
+| `identifier` | `String` | `CERT_IDENTIFIER` | `-` | No | The pass type ID (e.g. 'pass.com.example.mypass') for type 'pass_type_id', or the merchant ID (e.g. 'merchant.com.example') for type 'apple_pay'. Register it on the Developer Portal first |
 | `force` | `Fastlane::Boolean` | `CERT_FORCE` | `false` | **Yes** | Create a certificate even if an existing certificate exists |
 | `generate_apple_certs` | `Fastlane::Boolean` | `CERT_GENERATE_APPLE_CERTS` | `true` | **Yes** | Create a certificate type for Xcode 11 and later (Apple Development or Apple Distribution) |
 | `api_key_path` | `String` | `-` | `-` | No | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) |

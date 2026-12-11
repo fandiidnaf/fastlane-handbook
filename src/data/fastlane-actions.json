@@ -412,6 +412,121 @@
     "source_url": "https://github.com/fastlane/fastlane/blob/master/fastlane/lib/fastlane/actions/app_store_build_number.rb"
   },
   {
+    "name": "app_store_connect_api",
+    "category": "app_store_connect",
+    "description": "Send one App Store Connect API request and return Apple's JSON response",
+    "details": "Calls any App Store Connect API endpoint, including those _spaceship_ has no model for. Uses the API key from `api_key`, `api_key_path` or an earlier `app_store_connect_api_key`, else the Apple ID session. The same request is available from the command line as `fastlane spaceship api`.",
+    "authors": [
+      "lacostej"
+    ],
+    "platforms": [
+      "ios",
+      "mac"
+    ],
+    "options": [
+      {
+        "key": "http_method",
+        "env_name": "",
+        "description": "The HTTP method: GET, POST, PATCH or DELETE",
+        "data_type": "String",
+        "default_value": "GET",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "path",
+        "env_name": "",
+        "description": "The request path with its query, e.g. /v1/apps?limit=200",
+        "data_type": "String",
+        "default_value": null,
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "body",
+        "env_name": "",
+        "description": "The JSON request body, for POST and PATCH",
+        "data_type": "Hash",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "paginate",
+        "env_name": "",
+        "description": "Follow links.next and return all pages as one response (GET only)",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "error_handlers",
+        "env_name": "",
+        "description": "Procs called with the result for error statuses, by status code or '*' for any other; without one, an error status fails the lane",
+        "data_type": "Hash",
+        "default_value": "{}",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "api_key_path",
+        "env_name": "APP_STORE_CONNECT_API_KEY_PATH",
+        "description": "Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file)",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "api_key"
+        ]
+      },
+      {
+        "key": "api_key",
+        "env_name": "APP_STORE_CONNECT_API_KEY",
+        "description": "Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option)",
+        "data_type": "Hash",
+        "default_value": null,
+        "optional": true,
+        "sensitive": true,
+        "conflicting_options": [
+          "api_key_path"
+        ]
+      },
+      {
+        "key": "username",
+        "env_name": "",
+        "description": "Your Apple ID, when no API key is given. Defaults to the Appfile's apple_id",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      }
+    ],
+    "output": [
+
+    ],
+    "return_value": "A hash with the HTTP status code (:status), the response body as text (:body) and parsed (:json, {} when empty). With paginate, the pages merged into one response",
+    "return_type": "hash",
+    "examples": [
+      "app_store_connect_api_key(key_id: \"D383SF739\", issuer_id: \"6053b7fe-68a8-4acb-89be-165aa6465141\", key_filepath: \"./AuthKey_D383SF739.p8\")\n          apps = app_store_connect_api(path: \"/v1/apps?limit=200\", paginate: true) # apps[:json][\"data\"] lists every app",
+      "group = app_store_connect_api(\n            path: \"/v1/betaGroups/123\",\n            error_handlers: { 404 => proc { |result| UI.message(\"No such group\") } }\n          )",
+      "app_store_connect_api(\n            http_method: \"PATCH\",\n            path: \"/v1/betaGroups/123\",\n            body: { data: { type: \"betaGroups\", id: \"123\", attributes: { name: \"QA\" } } },\n            api_key_path: \"fastlane/api_key.json\"\n          )"
+    ],
+    "aliases": [
+
+    ],
+    "is_deprecated": false,
+    "source_file": "app_store_connect_api.rb",
+    "source_url": "https://github.com/fastlane/fastlane/blob/master/fastlane/lib/fastlane/actions/app_store_connect_api.rb"
+  },
+  {
     "name": "app_store_connect_api_key",
     "category": "app_store_connect",
     "description": "Load the App Store Connect API token to use in other fastlane tools and actions",
@@ -1564,6 +1679,16 @@
         "conflicting_options": null
       },
       {
+        "key": "custom_product_page_id",
+        "env_name": "DELIVER_CUSTOM_PRODUCT_PAGE_ID",
+        "description": "The ID of a Custom Product Page ('Product Page ID' in App Store Connect) to upload the screenshots to. Only the screenshots are uploaded: metadata, binary and submission are skipped",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "app_identifier",
         "env_name": "DELIVER_APP_IDENTIFIER",
         "description": "The bundle identifier of your app",
@@ -1691,6 +1816,29 @@
         "conflicting_options": null
       },
       {
+        "key": "creative_assets",
+        "env_name": "",
+        "description": "Creative image placements, each with locale, path, placement_type and placement_group",
+        "data_type": "Array",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "edit_live",
+          "use_live_version"
+        ]
+      },
+      {
+        "key": "overwrite_creative_assets",
+        "env_name": "",
+        "description": "Replace existing creative asset placements for the explicitly configured targets",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "app_previews_path",
         "env_name": "DELIVER_APP_PREVIEWS_PATH",
         "description": "Path to the folder containing localized App Preview videos",
@@ -1763,7 +1911,7 @@
       {
         "key": "force",
         "env_name": "DELIVER_FORCE",
-        "description": "Skip verification of HTML preview file",
+        "description": "Skip verification of HTML preview file or overwrite existing metadata without prompt (download_metadata)",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -1885,8 +2033,57 @@
       {
         "key": "price_tier",
         "env_name": "DELIVER_PRICE_TIER",
-        "description": "The price tier of this application",
+        "description": "Set 0 for a free app. For paid apps use price or price_point_id",
         "data_type": "Integer",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "price",
+          "price_point_id"
+        ]
+      },
+      {
+        "key": "price",
+        "env_name": "DELIVER_PRICE",
+        "description": "Immediate customer price as a decimal string in the base territory's currency, such as '0.99' for USA",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "price_tier",
+          "price_point_id"
+        ]
+      },
+      {
+        "key": "price_point_id",
+        "env_name": "DELIVER_PRICE_POINT_ID",
+        "description": "App-specific App Store Connect price point ID in the base territory",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "price_tier",
+          "price"
+        ]
+      },
+      {
+        "key": "price_base_territory",
+        "env_name": "DELIVER_PRICE_BASE_TERRITORY",
+        "description": "Pricing base territory ID, such as USA. Uses the existing base territory, or USA for initial pricing",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "initial_availability_territories",
+        "env_name": "DELIVER_INITIAL_AVAILABILITY_TERRITORIES",
+        "description": "Storefront IDs (such as USA) to enable on an app with no availability configured. Does not edit existing availability",
+        "data_type": "Array",
         "default_value": null,
         "optional": true,
         "sensitive": false,
@@ -3401,7 +3598,7 @@
       {
         "key": "export_method",
         "env_name": "GYM_EXPORT_METHOD",
-        "description": "Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application",
+        "description": "Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application, and since Xcode 16: app-store-connect, release-testing and debugging",
         "data_type": "String",
         "default_value": null,
         "optional": true,
@@ -3761,7 +3958,7 @@
       {
         "key": "disallow_xcodebuild_settings_lookup",
         "env_name": "GYM_DISALLOW_XCODEBUILD_SETTINGS_LOOKUP",
-        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually",
+        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error says what to set instead",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -3835,6 +4032,10 @@
       {
         "key": "XCODEBUILD_ARCHIVE",
         "description": "The path to the xcodebuild archive"
+      },
+      {
+        "key": "GYM_BUILD_TIME",
+        "description": "The seconds xcodebuild spent archiving or building (nil with skip_build_archive)"
       }
     ],
     "return_value": "The absolute path to the generated ipa file",
@@ -4002,7 +4203,7 @@
       {
         "key": "export_method",
         "env_name": "GYM_EXPORT_METHOD",
-        "description": "Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application",
+        "description": "Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application, and since Xcode 16: app-store-connect, release-testing and debugging",
         "data_type": "String",
         "default_value": null,
         "optional": true,
@@ -4342,7 +4543,7 @@
       {
         "key": "disallow_xcodebuild_settings_lookup",
         "env_name": "GYM_DISALLOW_XCODEBUILD_SETTINGS_LOOKUP",
-        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually",
+        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error says what to set instead",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -4416,6 +4617,10 @@
       {
         "key": "XCODEBUILD_ARCHIVE",
         "description": "The path to the xcodebuild archive"
+      },
+      {
+        "key": "GYM_BUILD_TIME",
+        "description": "The seconds xcodebuild spent archiving or building (nil with skip_build_archive)"
       }
     ],
     "return_value": "The absolute path to the generated ipa file",
@@ -4583,7 +4788,7 @@
       {
         "key": "export_method",
         "env_name": "GYM_EXPORT_METHOD",
-        "description": "Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application",
+        "description": "Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application, and since Xcode 16: app-store-connect, release-testing and debugging",
         "data_type": "String",
         "default_value": null,
         "optional": true,
@@ -4933,7 +5138,7 @@
       {
         "key": "disallow_xcodebuild_settings_lookup",
         "env_name": "GYM_DISALLOW_XCODEBUILD_SETTINGS_LOOKUP",
-        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually",
+        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error says what to set instead",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -5007,6 +5212,10 @@
       {
         "key": "XCODEBUILD_ARCHIVE",
         "description": "The path to the xcodebuild archive"
+      },
+      {
+        "key": "GYM_BUILD_TIME",
+        "description": "The seconds xcodebuild spent archiving or building (nil with skip_build_archive)"
       }
     ],
     "return_value": "The absolute path to the generated ipa file",
@@ -5331,6 +5540,16 @@
         "conflicting_options": null
       },
       {
+        "key": "report_only",
+        "env_name": "SCREENGRAB_REPORT_ONLY",
+        "description": "Only generate the HTML summary from the screenshots in output_directory, without running the tests",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "app_package_name",
         "env_name": "SCREENGRAB_APP_PACKAGE_NAME",
         "description": "The package name of the app under test (e.g. com.yourcompany.yourapp)",
@@ -5443,7 +5662,7 @@
       {
         "key": "device_type",
         "env_name": "SCREENGRAB_DEVICE_TYPE",
-        "description": "Type of device used for screenshots. Matches Google Play Types (phone, sevenInch, tenInch, tv, wear)",
+        "description": "Type of device used for screenshots. Matches Google Play Types (phone, sevenInch, tenInch, tv, wear); inferred from the device when not explicitly set",
         "data_type": "String",
         "default_value": "phone",
         "optional": false,
@@ -5629,6 +5848,16 @@
         "env_name": "SNAPSHOT_SKIP_OPEN_SUMMARY",
         "description": "Don't open the HTML summary after running _snapshot_",
         "data_type": null,
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "report_only",
+        "env_name": "SNAPSHOT_REPORT_ONLY",
+        "description": "Only generate the HTML summary from the screenshots in output_directory, without running the UI tests",
+        "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
         "sensitive": false,
@@ -5857,7 +6086,7 @@
       {
         "key": "result_bundle",
         "env_name": "SNAPSHOT_RESULT_BUNDLE",
-        "description": "Should an Xcode result bundle be generated in the output directory",
+        "description": "Should an Xcode result bundle be generated in the output directory (always on macOS, where the screenshots come from it)",
         "data_type": null,
         "default_value": "false",
         "optional": true,
@@ -5887,7 +6116,7 @@
       {
         "key": "concurrent_simulators",
         "env_name": "SNAPSHOT_EXECUTE_CONCURRENT_SIMULATORS",
-        "description": "Take snapshots on multiple simulators concurrently. Note: This option is only applicable when running against Xcode 9",
+        "description": "Take snapshots on multiple simulators concurrently",
         "data_type": null,
         "default_value": "true",
         "optional": false,
@@ -5937,7 +6166,7 @@
       {
         "key": "disallow_xcodebuild_settings_lookup",
         "env_name": "SNAPSHOT_DISALLOW_XCODEBUILD_SETTINGS_LOOKUP",
-        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually",
+        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error says what to set instead",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -6209,6 +6438,16 @@
         "conflicting_options": null
       },
       {
+        "key": "report_only",
+        "env_name": "SNAPSHOT_REPORT_ONLY",
+        "description": "Only generate the HTML summary from the screenshots in output_directory, without running the UI tests",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "skip_helper_version_check",
         "env_name": "SNAPSHOT_SKIP_SKIP_HELPER_VERSION_CHECK",
         "description": "Do not check for most recent SnapshotHelper code",
@@ -6431,7 +6670,7 @@
       {
         "key": "result_bundle",
         "env_name": "SNAPSHOT_RESULT_BUNDLE",
-        "description": "Should an Xcode result bundle be generated in the output directory",
+        "description": "Should an Xcode result bundle be generated in the output directory (always on macOS, where the screenshots come from it)",
         "data_type": null,
         "default_value": "false",
         "optional": true,
@@ -6461,7 +6700,7 @@
       {
         "key": "concurrent_simulators",
         "env_name": "SNAPSHOT_EXECUTE_CONCURRENT_SIMULATORS",
-        "description": "Take snapshots on multiple simulators concurrently. Note: This option is only applicable when running against Xcode 9",
+        "description": "Take snapshots on multiple simulators concurrently",
         "data_type": null,
         "default_value": "true",
         "optional": false,
@@ -6511,7 +6750,7 @@
       {
         "key": "disallow_xcodebuild_settings_lookup",
         "env_name": "SNAPSHOT_DISALLOW_XCODEBUILD_SETTINGS_LOOKUP",
-        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually",
+        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error says what to set instead",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -6953,6 +7192,16 @@
         "key": "type",
         "env_name": "CERT_TYPE",
         "description": "Create specific certificate type (takes precedence over :development)",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "identifier",
+        "env_name": "CERT_IDENTIFIER",
+        "description": "The pass type ID (e.g. 'pass.com.example.mypass') for type 'pass_type_id', or the merchant ID (e.g. 'merchant.com.example') for type 'apple_pay'. Register it on the Developer Portal first",
         "data_type": "String",
         "default_value": null,
         "optional": true,
@@ -8477,6 +8726,30 @@
         "conflicting_options": null
       },
       {
+        "key": "api_key_path",
+        "env_name": "",
+        "description": "Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file)",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "api_key"
+        ]
+      },
+      {
+        "key": "api_key",
+        "env_name": "",
+        "description": "Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option)",
+        "data_type": "Hash",
+        "default_value": null,
+        "optional": true,
+        "sensitive": true,
+        "conflicting_options": [
+          "api_key_path"
+        ]
+      },
+      {
         "key": "app_identifier",
         "env_name": "PRODUCE_APP_IDENTIFIER",
         "description": "App Identifier (Bundle ID, e.g. com.krausefx.app)",
@@ -8521,7 +8794,7 @@
         "env_name": "PRODUCE_SKU",
         "description": "SKU Number (e.g. '1234')",
         "data_type": "String",
-        "default_value": "1796924526",
+        "default_value": "1797015449",
         "optional": false,
         "sensitive": false,
         "conflicting_options": null
@@ -8603,7 +8876,7 @@
       {
         "key": "enable_services",
         "env_name": "PRODUCE_ENABLE_SERVICES",
-        "description": "Array with Spaceship App Services (e.g. access_wifi: (on|off), app_attest: (on|off), app_group: (on|off), apple_pay: (on|off), associated_domains: (on|off), auto_fill_credential: (on|off), class_kit: (on|off), declared_age_range: (on|off), icloud: (legacy|cloudkit), custom_network_protocol: (on|off), data_protection: (complete|unlessopen|untilfirstauth), extended_virtual_address_space: (on|off), family_controls: (on|off), file_provider_testing_mode: (on|off), fonts: (on|off), game_center: (ios|mac), health_kit: (on|off), hls_interstitial_preview: (on|off), home_kit: (on|off), hotspot: (on|off), in_app_purchase: (on|off), inter_app_audio: (on|off), low_latency_hls: (on|off), managed_associated_domains: (on|off), maps: (on|off), multipath: (on|off), network_extension: (on|off), nfc_tag_reading: (on|off), personal_vpn: (on|off), passbook: (on|off), push_notification: (on|off), sign_in_with_apple: (on), siri_kit: (on|off), system_extension: (on|off), user_management: (on|off), vpn_configuration: (on|off), wallet: (on|off), wireless_accessory: (on|off), car_play_audio_app: (on|off), car_play_messaging_app: (on|off), car_play_navigation_app: (on|off), car_play_voip_calling_app: (on|off), critical_alerts: (on|off), hotspot_helper: (on|off), driver_kit: (on|off), driver_kit_endpoint_security: (on|off), driver_kit_family_hid_device: (on|off), driver_kit_family_networking: (on|off), driver_kit_family_serial: (on|off), driver_kit_hid_event_service: (on|off), driver_kit_transport_hid: (on|off), multitasking_camera_access: (on|off), sf_universal_link_api: (on|off), vp9_decoder: (on|off), music_kit: (on|off), shazam_kit: (on|off), communication_notifications: (on|off), group_activities: (on|off), health_kit_estimate_recalibration: (on|off), time_sensitive_notifications: (on|off))",
+        "description": "Array with Spaceship App Services (e.g. access_wifi: (on|off), app_attest: (on|off), app_group: (on|off), apple_pay: (on|off), associated_domains: (on|off), auto_fill_credential: (on|off), class_kit: (on|off), declared_age_range: (on|off), icloud: (legacy|cloudkit), custom_network_protocol: (on|off), data_protection: (complete|unlessopen|untilfirstauth), extended_virtual_address_space: (on|off), increased_memory_limit: (on|off), increased_memory_limit_debugging: (on|off), family_controls: (on|off), file_provider_testing_mode: (on|off), fonts: (on|off), game_center: (ios|mac), health_kit: (on|off), hls_interstitial_preview: (on|off), home_kit: (on|off), hotspot: (on|off), in_app_purchase: (on|off), inter_app_audio: (on|off), low_latency_hls: (on|off), managed_associated_domains: (on|off), maps: (on|off), multipath: (on|off), network_extension: (on|off), nfc_tag_reading: (on|off), personal_vpn: (on|off), passbook: (on|off), push_notification: (on|off), sign_in_with_apple: (on), siri_kit: (on|off), system_extension: (on|off), user_management: (on|off), vpn_configuration: (on|off), wallet: (on|off), wireless_accessory: (on|off), car_play_audio_app: (on|off), car_play_messaging_app: (on|off), car_play_navigation_app: (on|off), car_play_voip_calling_app: (on|off), critical_alerts: (on|off), hotspot_helper: (on|off), driver_kit: (on|off), driver_kit_endpoint_security: (on|off), driver_kit_family_hid_device: (on|off), driver_kit_family_networking: (on|off), driver_kit_family_serial: (on|off), driver_kit_hid_event_service: (on|off), driver_kit_transport_hid: (on|off), multitasking_camera_access: (on|off), sf_universal_link_api: (on|off), vp9_decoder: (on|off), music_kit: (on|off), shazam_kit: (on|off), communication_notifications: (on|off), group_activities: (on|off), health_kit_estimate_recalibration: (on|off), time_sensitive_notifications: (on|off))",
         "data_type": null,
         "default_value": "{}",
         "optional": false,
@@ -9457,6 +9730,16 @@
         "conflicting_options": null
       },
       {
+        "key": "custom_product_page_id",
+        "env_name": "DELIVER_CUSTOM_PRODUCT_PAGE_ID",
+        "description": "The ID of a Custom Product Page ('Product Page ID' in App Store Connect) to upload the screenshots to. Only the screenshots are uploaded: metadata, binary and submission are skipped",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "app_identifier",
         "env_name": "DELIVER_APP_IDENTIFIER",
         "description": "The bundle identifier of your app",
@@ -9584,6 +9867,29 @@
         "conflicting_options": null
       },
       {
+        "key": "creative_assets",
+        "env_name": "",
+        "description": "Creative image placements, each with locale, path, placement_type and placement_group",
+        "data_type": "Array",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "edit_live",
+          "use_live_version"
+        ]
+      },
+      {
+        "key": "overwrite_creative_assets",
+        "env_name": "",
+        "description": "Replace existing creative asset placements for the explicitly configured targets",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "app_previews_path",
         "env_name": "DELIVER_APP_PREVIEWS_PATH",
         "description": "Path to the folder containing localized App Preview videos",
@@ -9656,7 +9962,7 @@
       {
         "key": "force",
         "env_name": "DELIVER_FORCE",
-        "description": "Skip verification of HTML preview file",
+        "description": "Skip verification of HTML preview file or overwrite existing metadata without prompt (download_metadata)",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -9778,8 +10084,57 @@
       {
         "key": "price_tier",
         "env_name": "DELIVER_PRICE_TIER",
-        "description": "The price tier of this application",
+        "description": "Set 0 for a free app. For paid apps use price or price_point_id",
         "data_type": "Integer",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "price",
+          "price_point_id"
+        ]
+      },
+      {
+        "key": "price",
+        "env_name": "DELIVER_PRICE",
+        "description": "Immediate customer price as a decimal string in the base territory's currency, such as '0.99' for USA",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "price_tier",
+          "price_point_id"
+        ]
+      },
+      {
+        "key": "price_point_id",
+        "env_name": "DELIVER_PRICE_POINT_ID",
+        "description": "App-specific App Store Connect price point ID in the base territory",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "price_tier",
+          "price"
+        ]
+      },
+      {
+        "key": "price_base_territory",
+        "env_name": "DELIVER_PRICE_BASE_TERRITORY",
+        "description": "Pricing base territory ID, such as USA. Uses the existing base territory, or USA for initial pricing",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "initial_availability_territories",
+        "env_name": "DELIVER_INITIAL_AVAILABILITY_TERRITORIES",
+        "description": "Storefront IDs (such as USA) to enable on an app with no availability configured. Does not edit existing availability",
+        "data_type": "Array",
         "default_value": null,
         "optional": true,
         "sensitive": false,
@@ -11746,7 +12101,7 @@
         "env_name": "",
         "description": "[Advanced] A block to customize your screenshots' device orientation",
         "data_type": "string_callback",
-        "default_value": "#<Proc:0x000000010dfaa3d0 /Users/runner/.local/share/gem/ruby/3.3.0/gems/fastlane-2.242.0/frameit/lib/frameit/options.rb:81>",
+        "default_value": "#<Proc:0x0000000122d20320 /Users/runner/.local/share/gem/ruby/3.3.0/gems/fastlane-2.243.0/frameit/lib/frameit/options.rb:81>",
         "optional": true,
         "sensitive": false,
         "conflicting_options": null
@@ -11767,6 +12122,16 @@
         "description": "Resume frameit instead of reprocessing all screenshots",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "concurrent_workers",
+        "env_name": "FRAMEIT_CONCURRENT_WORKERS",
+        "description": "How many screenshots to frame at the same time. In a Fastfile, Etc.nprocessors uses one per CPU",
+        "data_type": "Integer",
+        "default_value": "1",
         "optional": false,
         "sensitive": false,
         "conflicting_options": null
@@ -11803,7 +12168,8 @@
       "frame_screenshots(use_platform: \"ANDROID\")",
       "frame_screenshots(silver: true)",
       "frame_screenshots(path: \"/screenshots\")",
-      "frame_screenshots(rose_gold: true)"
+      "frame_screenshots(rose_gold: true)",
+      "frame_screenshots(concurrent_workers: Etc.nprocessors) # one worker per CPU"
     ],
     "aliases": [
 
@@ -11951,7 +12317,7 @@
         "env_name": "",
         "description": "[Advanced] A block to customize your screenshots' device orientation",
         "data_type": "string_callback",
-        "default_value": "#<Proc:0x000000010dfaa3d0 /Users/runner/.local/share/gem/ruby/3.3.0/gems/fastlane-2.242.0/frameit/lib/frameit/options.rb:81>",
+        "default_value": "#<Proc:0x0000000122d20320 /Users/runner/.local/share/gem/ruby/3.3.0/gems/fastlane-2.243.0/frameit/lib/frameit/options.rb:81>",
         "optional": true,
         "sensitive": false,
         "conflicting_options": null
@@ -11972,6 +12338,16 @@
         "description": "Resume frameit instead of reprocessing all screenshots",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "concurrent_workers",
+        "env_name": "FRAMEIT_CONCURRENT_WORKERS",
+        "description": "How many screenshots to frame at the same time. In a Fastfile, Etc.nprocessors uses one per CPU",
+        "data_type": "Integer",
+        "default_value": "1",
         "optional": false,
         "sensitive": false,
         "conflicting_options": null
@@ -12008,7 +12384,8 @@
       "frame_screenshots(use_platform: \"ANDROID\")",
       "frame_screenshots(silver: true)",
       "frame_screenshots(path: \"/screenshots\")",
-      "frame_screenshots(rose_gold: true)"
+      "frame_screenshots(rose_gold: true)",
+      "frame_screenshots(concurrent_workers: Etc.nprocessors) # one worker per CPU"
     ],
     "aliases": [
 
@@ -12050,7 +12427,7 @@
     "name": "get_build_number",
     "category": "project",
     "description": "Get the build number of your project",
-    "details": "This action will return the current build number set on your project.\nYou first have to set up your Xcode project, if you haven't done it already: [https://developer.apple.com/library/ios/qa/qa1827/_index.html](https://developer.apple.com/library/ios/qa/qa1827/_index.html).",
+    "details": "This action will return the current build number set on your project.\nSet up your Xcode project first, if you haven't already: in your target's Build Settings, set _Current Project Version_ to a number, such as `1`. Apple's setup also sets _Versioning System_ to _Apple Generic_, which this action doesn't need. Run `man agvtool` for details on the tool this action uses. Apple's guide, [QA1827](https://developer.apple.com/library/archive/qa/qa1827/_index.html), is archived and shows older versions of Xcode.",
     "authors": [
       "Liquidsoul"
     ],
@@ -12168,6 +12545,16 @@
         "key": "type",
         "env_name": "CERT_TYPE",
         "description": "Create specific certificate type (takes precedence over :development)",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "identifier",
+        "env_name": "CERT_IDENTIFIER",
+        "description": "The pass type ID (e.g. 'pass.com.example.mypass') for type 'pass_type_id', or the merchant ID (e.g. 'merchant.com.example') for type 'apple_pay'. Register it on the Developer Portal first",
         "data_type": "String",
         "default_value": null,
         "optional": true,
@@ -13450,7 +13837,7 @@
     "name": "git_remote_branch",
     "category": "source_control",
     "description": "Returns the name of the current git remote default branch",
-    "details": "If no default remote branch could be found, this action will return nil. This is a wrapper for the internal action Actions.git_default_remote_branch_name",
+    "details": "If no default remote branch could be found, this action will return nil. Without remote_name, it uses the current branch's non-local upstream remote when one is configured, origin when it exists, or the only remote when there is exactly one. This is a wrapper for the internal action Actions.git_remote_branch_name",
     "authors": [
       "SeanMcNeil"
     ],
@@ -13477,7 +13864,7 @@
     "return_value": "",
     "return_type": "string",
     "examples": [
-      "git_remote_branch # Query git for first available remote name",
+      "git_remote_branch # Query git for the upstream remote, origin, or only remote",
       "git_remote_branch(remote_name:\"upstream\") # Provide a remote name"
     ],
     "aliases": [
@@ -13747,7 +14134,7 @@
     "return_type": "",
     "examples": [
       "result = github_api(\n            server_url: \"https://api.github.com\",\n            api_token: ENV[\"GITHUB_TOKEN\"],\n            http_method: \"GET\",\n            path: \"/repos/:owner/:repo/readme\",\n            body: { ref: \"master\" }\n          )",
-      "# Alternatively call directly with optional error handling or block usage\n            GithubApiAction.run(\n              server_url: \"https://api.github.com\",\n              api_token: ENV[\"GITHUB_TOKEN\"],\n              http_method: \"GET\",\n              path: \"/repos/:owner/:repo/readme\",\n              error_handlers: {\n                404 => proc do |result|\n                  UI.message(\"Something went wrong - I couldn't find it...\")\n                end,\n                '*' => proc do |result|\n                  UI.message(\"Handle all error codes other than 404\")\n                end\n              }\n            ) do |result|\n              UI.message(\"JSON returned: #{result[:json]}\")\n            end\n          "
+      "# With error handlers, and a block called with the result on success\n            github_api(\n              server_url: \"https://api.github.com\",\n              api_token: ENV[\"GITHUB_TOKEN\"],\n              http_method: \"GET\",\n              path: \"/repos/:owner/:repo/readme\",\n              error_handlers: {\n                404 => proc do |result|\n                  UI.message(\"Something went wrong - I couldn't find it...\")\n                end,\n                '*' => proc do |result|\n                  UI.message(\"Handle all error codes other than 404\")\n                end\n              }\n            ) do |result|\n              UI.message(\"JSON returned: #{result[:json]}\")\n            end\n          "
     ],
     "aliases": [
 
@@ -13755,6 +14142,122 @@
     "is_deprecated": false,
     "source_file": "github_api.rb",
     "source_url": "https://github.com/fastlane/fastlane/blob/master/fastlane/lib/fastlane/actions/github_api.rb"
+  },
+  {
+    "name": "google_play_api",
+    "category": "misc",
+    "description": "Send one Google Play Developer API request and return Google's JSON response",
+    "details": "Calls any Google Play Developer API endpoint, including those _supply_ has no option for. Uses `json_key` or `json_key_data`, else Application Default Credentials. File uploads (APK, AAB, images) are not supported. The same request is available from the command line as `fastlane supply api`.",
+    "authors": [
+      "lacostej"
+    ],
+    "platforms": [
+      "android"
+    ],
+    "options": [
+      {
+        "key": "http_method",
+        "env_name": "",
+        "description": "The HTTP method: GET, POST, PUT, PATCH or DELETE",
+        "data_type": "String",
+        "default_value": "GET",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "path",
+        "env_name": "",
+        "description": "The request path with its query, e.g. /androidpublisher/v3/applications/com.example/reviews",
+        "data_type": "String",
+        "default_value": null,
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "body",
+        "env_name": "",
+        "description": "The JSON request body, for POST, PUT and PATCH",
+        "data_type": "Hash",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "paginate",
+        "env_name": "",
+        "description": "Follow the next page token and return all pages as one response (GET only)",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "edit",
+        "env_name": "",
+        "description": "Open an edit, send the request with its id in place of {edit} in the path, then delete the edit. Nothing is committed",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "error_handlers",
+        "env_name": "",
+        "description": "Procs called with the result for error statuses, by status code or '*' for any other; without one, an error status fails the lane",
+        "data_type": "Hash",
+        "default_value": "{}",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "json_key",
+        "env_name": "SUPPLY_JSON_KEY",
+        "description": "The path to a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "json_key_data"
+        ]
+      },
+      {
+        "key": "json_key_data",
+        "env_name": "SUPPLY_JSON_KEY_DATA",
+        "description": "The raw content of a Google credentials JSON file, used to authenticate with Google",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": true,
+        "conflicting_options": [
+          "json_key"
+        ]
+      }
+    ],
+    "output": [
+
+    ],
+    "return_value": "A hash with the HTTP status code (:status), the response body as text (:body) and parsed (:json, {} when empty). With paginate, the pages merged into one response",
+    "return_type": "hash",
+    "examples": [
+      "reviews = google_play_api(path: \"/androidpublisher/v3/applications/com.example/reviews\", paginate: true, json_key: \"play.json\") # reviews[:json][\"reviews\"]",
+      "google_play_api(\n            path: \"/androidpublisher/v3/applications/com.example/edits/123\",\n            json_key: \"play.json\",\n            error_handlers: { 404 => proc { |result| UI.message(\"No such edit\") } }\n          )",
+      "edit = google_play_api(http_method: \"POST\", path: \"/androidpublisher/v3/applications/com.example/edits\", json_key: \"play.json\")",
+      "track = google_play_api(path: \"/androidpublisher/v3/applications/com.example/edits/{edit}/tracks/production\", edit: true, json_key: \"play.json\") # track[:json][\"releases\"]",
+      "# With a block: several requests in one edit, which is deleted afterwards. Paths are relative to the edit\n          google_play_api(path: \"/androidpublisher/v3/applications/com.example/edits/{edit}\", edit: true, json_key: \"play.json\") do |edit|\n            releases = edit.get(\"tracks/production\")[\"releases\"]\n            listings = edit.get(\"listings\")[\"listings\"]\n          end"
+    ],
+    "aliases": [
+
+    ],
+    "is_deprecated": false,
+    "source_file": "google_play_api.rb",
+    "source_url": "https://github.com/fastlane/fastlane/blob/master/fastlane/lib/fastlane/actions/google_play_api.rb"
   },
   {
     "name": "google_play_track_release_names",
@@ -14349,7 +14852,7 @@
       {
         "key": "export_method",
         "env_name": "GYM_EXPORT_METHOD",
-        "description": "Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application",
+        "description": "Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application, and since Xcode 16: app-store-connect, release-testing and debugging",
         "data_type": "String",
         "default_value": null,
         "optional": true,
@@ -14709,7 +15212,7 @@
       {
         "key": "disallow_xcodebuild_settings_lookup",
         "env_name": "GYM_DISALLOW_XCODEBUILD_SETTINGS_LOOKUP",
-        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually",
+        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error says what to set instead",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -14783,6 +15286,10 @@
       {
         "key": "XCODEBUILD_ARCHIVE",
         "description": "The path to the xcodebuild archive"
+      },
+      {
+        "key": "GYM_BUILD_TIME",
+        "description": "The seconds xcodebuild spent archiving or building (nil with skip_build_archive)"
       }
     ],
     "return_value": "The absolute path to the generated ipa file",
@@ -15383,7 +15890,7 @@
     "name": "increment_build_number",
     "category": "project",
     "description": "Increment the build number of your project",
-    "details": "",
+    "details": "Set up your Xcode project first, if you haven't already: in your target's Build Settings, set _Current Project Version_ to a number, such as `1`. Apple's setup also sets _Versioning System_ to _Apple Generic_, which this action doesn't need. Run `man agvtool` for details on the tool this action uses. Apple's guide, [QA1827](https://developer.apple.com/library/archive/qa/qa1827/_index.html), is archived and shows older versions of Xcode.",
     "authors": [
       "KrauseFx"
     ],
@@ -15395,7 +15902,7 @@
       {
         "key": "build_number",
         "env_name": "FL_BUILD_NUMBER_BUILD_NUMBER",
-        "description": "Change to a specific version. When you provide this parameter, Apple Generic Versioning does not have to be enabled",
+        "description": "Change to a specific version. When you provide this parameter, Current Project Version does not have to be set",
         "data_type": "String",
         "default_value": null,
         "optional": true,
@@ -15448,7 +15955,7 @@
     "name": "increment_version_number",
     "category": "project",
     "description": "Increment the version number of your project",
-    "details": "This action will increment the version number.\nYou first have to set up your Xcode project, if you haven't done it already: [https://developer.apple.com/library/ios/qa/qa1827/_index.html](https://developer.apple.com/library/ios/qa/qa1827/_index.html).",
+    "details": "This action will increment the version number.\nSet up your Xcode project first, if you haven't already, following Apple's [QA1827](https://developer.apple.com/library/archive/qa/qa1827/_index.html). That guide is archived and shows older versions of Xcode. Run `man agvtool` for details on the tool this action uses.",
     "authors": [
       "serluca"
     ],
@@ -16678,7 +17185,7 @@
       {
         "key": "type",
         "env_name": "MATCH_TYPE",
-        "description": "Define the profile type, can be appstore, adhoc, development, enterprise, developer_id, mac_installer_distribution, developer_id_installer",
+        "description": "Define the profile type, can be appstore, adhoc, development, enterprise, developer_id, mac_installer_distribution, developer_id_installer, pass_type_id",
         "data_type": "String",
         "default_value": "development",
         "optional": false,
@@ -17139,6 +17646,16 @@
         "conflicting_options": null
       },
       {
+        "key": "renew_certs_days_before_expiry",
+        "env_name": "MATCH_RENEW_CERTS_DAYS_BEFORE_EXPIRY",
+        "description": "With `renew_expired_certs`, also renew a certificate that expires within this many days",
+        "data_type": "Integer",
+        "default_value": "0",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "skip_confirmation",
         "env_name": "MATCH_SKIP_CONFIRMATION",
         "description": "Disables confirmation prompts during nuke, answering them with yes",
@@ -17245,6 +17762,36 @@
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "import_certificate_file_path",
+        "env_name": "MATCH_IMPORT_CERTIFICATE_FILE_PATH",
+        "description": "File path of the certificate (.cer) to be imported. Only works with match import action",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "import_certificate_private_key_file_path",
+        "env_name": "MATCH_IMPORT_CERTIFICATE_PRIVATE_KEY_FILE_PATH",
+        "description": "File path of the certificate's private key (.p12) to be imported. Only works with match import action",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "import_provisioning_profile_file_path",
+        "env_name": "MATCH_IMPORT_PROVISIONING_PROFILE_FILE_PATH",
+        "description": "File path of the provisioning profile (.mobileprovision or .provisionprofile) to be imported. Only works with match import action",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
         "sensitive": false,
         "conflicting_options": null
       },
@@ -17320,7 +17867,7 @@
       {
         "key": "type",
         "env_name": "MATCH_TYPE",
-        "description": "Define the profile type, can be appstore, adhoc, development, enterprise, developer_id, mac_installer_distribution, developer_id_installer",
+        "description": "Define the profile type, can be appstore, adhoc, development, enterprise, developer_id, mac_installer_distribution, developer_id_installer, pass_type_id",
         "data_type": "String",
         "default_value": "development",
         "optional": false,
@@ -17781,6 +18328,16 @@
         "conflicting_options": null
       },
       {
+        "key": "renew_certs_days_before_expiry",
+        "env_name": "MATCH_RENEW_CERTS_DAYS_BEFORE_EXPIRY",
+        "description": "With `renew_expired_certs`, also renew a certificate that expires within this many days",
+        "data_type": "Integer",
+        "default_value": "0",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "skip_confirmation",
         "env_name": "MATCH_SKIP_CONFIRMATION",
         "description": "Disables confirmation prompts during nuke, answering them with yes",
@@ -17887,6 +18444,36 @@
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "import_certificate_file_path",
+        "env_name": "MATCH_IMPORT_CERTIFICATE_FILE_PATH",
+        "description": "File path of the certificate (.cer) to be imported. Only works with match import action",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "import_certificate_private_key_file_path",
+        "env_name": "MATCH_IMPORT_CERTIFICATE_PRIVATE_KEY_FILE_PATH",
+        "description": "File path of the certificate's private key (.p12) to be imported. Only works with match import action",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "import_provisioning_profile_file_path",
+        "env_name": "MATCH_IMPORT_PROVISIONING_PROFILE_FILE_PATH",
+        "description": "File path of the provisioning profile (.mobileprovision or .provisionprofile) to be imported. Only works with match import action",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
         "sensitive": false,
         "conflicting_options": null
       },
@@ -18003,7 +18590,7 @@
       {
         "key": "services",
         "env_name": "PRODUCE_ENABLE_SERVICES",
-        "description": "Array with Spaceship App Services (e.g. access_wifi: (on|off)(:on|:off)(true|false), app_attest: (on|off)(:on|:off)(true|false), app_group: (on|off)(:on|:off)(true|false), apple_pay: (on|off)(:on|:off)(true|false), associated_domains: (on|off)(:on|:off)(true|false), auto_fill_credential: (on|off)(:on|:off)(true|false), class_kit: (on|off)(:on|:off)(true|false), declared_age_range: (on|off)(:on|:off)(true|false), icloud: (legacy|cloudkit)(:on|:off)(true|false), custom_network_protocol: (on|off)(:on|:off)(true|false), data_protection: (complete|unlessopen|untilfirstauth)(:on|:off)(true|false), extended_virtual_address_space: (on|off)(:on|:off)(true|false), family_controls: (on|off)(:on|:off)(true|false), file_provider_testing_mode: (on|off)(:on|:off)(true|false), fonts: (on|off)(:on|:off)(true|false), game_center: (ios|mac)(:on|:off)(true|false), health_kit: (on|off)(:on|:off)(true|false), hls_interstitial_preview: (on|off)(:on|:off)(true|false), home_kit: (on|off)(:on|:off)(true|false), hotspot: (on|off)(:on|:off)(true|false), in_app_purchase: (on|off)(:on|:off)(true|false), inter_app_audio: (on|off)(:on|:off)(true|false), low_latency_hls: (on|off)(:on|:off)(true|false), managed_associated_domains: (on|off)(:on|:off)(true|false), maps: (on|off)(:on|:off)(true|false), multipath: (on|off)(:on|:off)(true|false), network_extension: (on|off)(:on|:off)(true|false), nfc_tag_reading: (on|off)(:on|:off)(true|false), personal_vpn: (on|off)(:on|:off)(true|false), passbook: (on|off)(:on|:off)(true|false), push_notification: (on|off)(:on|:off)(true|false), sign_in_with_apple: (on)(:on|:off)(true|false), siri_kit: (on|off)(:on|:off)(true|false), system_extension: (on|off)(:on|:off)(true|false), user_management: (on|off)(:on|:off)(true|false), vpn_configuration: (on|off)(:on|:off)(true|false), wallet: (on|off)(:on|:off)(true|false), wireless_accessory: (on|off)(:on|:off)(true|false), car_play_audio_app: (on|off)(:on|:off)(true|false), car_play_messaging_app: (on|off)(:on|:off)(true|false), car_play_navigation_app: (on|off)(:on|:off)(true|false), car_play_voip_calling_app: (on|off)(:on|:off)(true|false), critical_alerts: (on|off)(:on|:off)(true|false), hotspot_helper: (on|off)(:on|:off)(true|false), driver_kit: (on|off)(:on|:off)(true|false), driver_kit_endpoint_security: (on|off)(:on|:off)(true|false), driver_kit_family_hid_device: (on|off)(:on|:off)(true|false), driver_kit_family_networking: (on|off)(:on|:off)(true|false), driver_kit_family_serial: (on|off)(:on|:off)(true|false), driver_kit_hid_event_service: (on|off)(:on|:off)(true|false), driver_kit_transport_hid: (on|off)(:on|:off)(true|false), multitasking_camera_access: (on|off)(:on|:off)(true|false), sf_universal_link_api: (on|off)(:on|:off)(true|false), vp9_decoder: (on|off)(:on|:off)(true|false), music_kit: (on|off)(:on|:off)(true|false), shazam_kit: (on|off)(:on|:off)(true|false), communication_notifications: (on|off)(:on|:off)(true|false), group_activities: (on|off)(:on|:off)(true|false), health_kit_estimate_recalibration: (on|off)(:on|:off)(true|false), time_sensitive_notifications: (on|off)(:on|:off)(true|false))",
+        "description": "Array with Spaceship App Services (e.g. access_wifi: (on|off)(:on|:off)(true|false), app_attest: (on|off)(:on|:off)(true|false), app_group: (on|off)(:on|:off)(true|false), apple_pay: (on|off)(:on|:off)(true|false), associated_domains: (on|off)(:on|:off)(true|false), auto_fill_credential: (on|off)(:on|:off)(true|false), class_kit: (on|off)(:on|:off)(true|false), declared_age_range: (on|off)(:on|:off)(true|false), icloud: (legacy|cloudkit)(:on|:off)(true|false), custom_network_protocol: (on|off)(:on|:off)(true|false), data_protection: (complete|unlessopen|untilfirstauth)(:on|:off)(true|false), extended_virtual_address_space: (on|off)(:on|:off)(true|false), increased_memory_limit: (on|off)(:on|:off)(true|false), increased_memory_limit_debugging: (on|off)(:on|:off)(true|false), family_controls: (on|off)(:on|:off)(true|false), file_provider_testing_mode: (on|off)(:on|:off)(true|false), fonts: (on|off)(:on|:off)(true|false), game_center: (ios|mac)(:on|:off)(true|false), health_kit: (on|off)(:on|:off)(true|false), hls_interstitial_preview: (on|off)(:on|:off)(true|false), home_kit: (on|off)(:on|:off)(true|false), hotspot: (on|off)(:on|:off)(true|false), in_app_purchase: (on|off)(:on|:off)(true|false), inter_app_audio: (on|off)(:on|:off)(true|false), low_latency_hls: (on|off)(:on|:off)(true|false), managed_associated_domains: (on|off)(:on|:off)(true|false), maps: (on|off)(:on|:off)(true|false), multipath: (on|off)(:on|:off)(true|false), network_extension: (on|off)(:on|:off)(true|false), nfc_tag_reading: (on|off)(:on|:off)(true|false), personal_vpn: (on|off)(:on|:off)(true|false), passbook: (on|off)(:on|:off)(true|false), push_notification: (on|off)(:on|:off)(true|false), sign_in_with_apple: (on)(:on|:off)(true|false), siri_kit: (on|off)(:on|:off)(true|false), system_extension: (on|off)(:on|:off)(true|false), user_management: (on|off)(:on|:off)(true|false), vpn_configuration: (on|off)(:on|:off)(true|false), wallet: (on|off)(:on|:off)(true|false), wireless_accessory: (on|off)(:on|:off)(true|false), car_play_audio_app: (on|off)(:on|:off)(true|false), car_play_messaging_app: (on|off)(:on|:off)(true|false), car_play_navigation_app: (on|off)(:on|:off)(true|false), car_play_voip_calling_app: (on|off)(:on|:off)(true|false), critical_alerts: (on|off)(:on|:off)(true|false), hotspot_helper: (on|off)(:on|:off)(true|false), driver_kit: (on|off)(:on|:off)(true|false), driver_kit_endpoint_security: (on|off)(:on|:off)(true|false), driver_kit_family_hid_device: (on|off)(:on|:off)(true|false), driver_kit_family_networking: (on|off)(:on|:off)(true|false), driver_kit_family_serial: (on|off)(:on|:off)(true|false), driver_kit_hid_event_service: (on|off)(:on|:off)(true|false), driver_kit_transport_hid: (on|off)(:on|:off)(true|false), multitasking_camera_access: (on|off)(:on|:off)(true|false), sf_universal_link_api: (on|off)(:on|:off)(true|false), vp9_decoder: (on|off)(:on|:off)(true|false), music_kit: (on|off)(:on|:off)(true|false), shazam_kit: (on|off)(:on|:off)(true|false), communication_notifications: (on|off)(:on|:off)(true|false), group_activities: (on|off)(:on|:off)(true|false), health_kit_estimate_recalibration: (on|off)(:on|:off)(true|false), time_sensitive_notifications: (on|off)(:on|:off)(true|false))",
         "data_type": "Hash",
         "default_value": "{}",
         "optional": false,
@@ -19560,7 +20147,7 @@
       {
         "key": "groups",
         "env_name": "PILOT_GROUPS",
-        "description": "Associate tester to one group or more by group name / group id. E.g. `-g \"Team 1\",\"a06cf5b5-95a9-4beb-88c6-f22bd6b3f7a2\"` This is required when `distribute_external` option is set to true or when we want to add a tester to one or more external testing groups ",
+        "description": "Groups, by name or id, to distribute the build to, or to add the tester to. E.g. `-g \"Team 1\",\"a06cf5b5-95a9-4beb-88c6-f22bd6b3f7a2\"`. Required when `distribute_external` is true. A build still processing isn't distributed when `skip_waiting_for_build_processing` is used",
         "data_type": "Array",
         "default_value": null,
         "optional": true,
@@ -19899,6 +20486,16 @@
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "configuration",
+        "env_name": "FL_POD_LIB_LINT_CONFIGURATION",
+        "description": "Build using the given configuration (if not provided, configuration defaults to Release) (available since cocoapods >= 1.10)",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
         "sensitive": false,
         "conflicting_options": null
       }
@@ -20505,6 +21102,30 @@
         "conflicting_options": null
       },
       {
+        "key": "api_key_path",
+        "env_name": "",
+        "description": "Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file)",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "api_key"
+        ]
+      },
+      {
+        "key": "api_key",
+        "env_name": "",
+        "description": "Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option)",
+        "data_type": "Hash",
+        "default_value": null,
+        "optional": true,
+        "sensitive": true,
+        "conflicting_options": [
+          "api_key_path"
+        ]
+      },
+      {
         "key": "app_identifier",
         "env_name": "PRODUCE_APP_IDENTIFIER",
         "description": "App Identifier (Bundle ID, e.g. com.krausefx.app)",
@@ -20549,7 +21170,7 @@
         "env_name": "PRODUCE_SKU",
         "description": "SKU Number (e.g. '1234')",
         "data_type": "String",
-        "default_value": "1796924526",
+        "default_value": "1797015449",
         "optional": false,
         "sensitive": false,
         "conflicting_options": null
@@ -20631,7 +21252,7 @@
       {
         "key": "enable_services",
         "env_name": "PRODUCE_ENABLE_SERVICES",
-        "description": "Array with Spaceship App Services (e.g. access_wifi: (on|off), app_attest: (on|off), app_group: (on|off), apple_pay: (on|off), associated_domains: (on|off), auto_fill_credential: (on|off), class_kit: (on|off), declared_age_range: (on|off), icloud: (legacy|cloudkit), custom_network_protocol: (on|off), data_protection: (complete|unlessopen|untilfirstauth), extended_virtual_address_space: (on|off), family_controls: (on|off), file_provider_testing_mode: (on|off), fonts: (on|off), game_center: (ios|mac), health_kit: (on|off), hls_interstitial_preview: (on|off), home_kit: (on|off), hotspot: (on|off), in_app_purchase: (on|off), inter_app_audio: (on|off), low_latency_hls: (on|off), managed_associated_domains: (on|off), maps: (on|off), multipath: (on|off), network_extension: (on|off), nfc_tag_reading: (on|off), personal_vpn: (on|off), passbook: (on|off), push_notification: (on|off), sign_in_with_apple: (on), siri_kit: (on|off), system_extension: (on|off), user_management: (on|off), vpn_configuration: (on|off), wallet: (on|off), wireless_accessory: (on|off), car_play_audio_app: (on|off), car_play_messaging_app: (on|off), car_play_navigation_app: (on|off), car_play_voip_calling_app: (on|off), critical_alerts: (on|off), hotspot_helper: (on|off), driver_kit: (on|off), driver_kit_endpoint_security: (on|off), driver_kit_family_hid_device: (on|off), driver_kit_family_networking: (on|off), driver_kit_family_serial: (on|off), driver_kit_hid_event_service: (on|off), driver_kit_transport_hid: (on|off), multitasking_camera_access: (on|off), sf_universal_link_api: (on|off), vp9_decoder: (on|off), music_kit: (on|off), shazam_kit: (on|off), communication_notifications: (on|off), group_activities: (on|off), health_kit_estimate_recalibration: (on|off), time_sensitive_notifications: (on|off))",
+        "description": "Array with Spaceship App Services (e.g. access_wifi: (on|off), app_attest: (on|off), app_group: (on|off), apple_pay: (on|off), associated_domains: (on|off), auto_fill_credential: (on|off), class_kit: (on|off), declared_age_range: (on|off), icloud: (legacy|cloudkit), custom_network_protocol: (on|off), data_protection: (complete|unlessopen|untilfirstauth), extended_virtual_address_space: (on|off), increased_memory_limit: (on|off), increased_memory_limit_debugging: (on|off), family_controls: (on|off), file_provider_testing_mode: (on|off), fonts: (on|off), game_center: (ios|mac), health_kit: (on|off), hls_interstitial_preview: (on|off), home_kit: (on|off), hotspot: (on|off), in_app_purchase: (on|off), inter_app_audio: (on|off), low_latency_hls: (on|off), managed_associated_domains: (on|off), maps: (on|off), multipath: (on|off), network_extension: (on|off), nfc_tag_reading: (on|off), personal_vpn: (on|off), passbook: (on|off), push_notification: (on|off), sign_in_with_apple: (on), siri_kit: (on|off), system_extension: (on|off), user_management: (on|off), vpn_configuration: (on|off), wallet: (on|off), wireless_accessory: (on|off), car_play_audio_app: (on|off), car_play_messaging_app: (on|off), car_play_navigation_app: (on|off), car_play_voip_calling_app: (on|off), critical_alerts: (on|off), hotspot_helper: (on|off), driver_kit: (on|off), driver_kit_endpoint_security: (on|off), driver_kit_family_hid_device: (on|off), driver_kit_family_networking: (on|off), driver_kit_family_serial: (on|off), driver_kit_hid_event_service: (on|off), driver_kit_transport_hid: (on|off), multitasking_camera_access: (on|off), sf_universal_link_api: (on|off), vp9_decoder: (on|off), music_kit: (on|off), shazam_kit: (on|off), communication_notifications: (on|off), group_activities: (on|off), health_kit_estimate_recalibration: (on|off), time_sensitive_notifications: (on|off))",
         "data_type": null,
         "default_value": "{}",
         "optional": false,
@@ -21490,7 +22111,7 @@
       {
         "key": "entitlements",
         "env_name": "FL_RESIGN_ENTITLEMENTS",
-        "description": "Path to the entitlement file to use, e.g. `myApp/MyApp.entitlements`",
+        "description": "Path to the entitlement file to use, e.g. `myApp/MyApp.entitlements`. A hash associating entitlement files to bundle identifiers gives nested applications and app extensions their own",
         "data_type": "String",
         "default_value": null,
         "optional": true,
@@ -21606,7 +22227,8 @@
     "return_type": "",
     "examples": [
       "resign(\n            ipa: \"path/to/ipa\", # can omit if using the `ipa` action\n            signing_identity: \"iPhone Distribution: Luka Mirosevic (0123456789)\",\n            provisioning_profile: \"path/to/profile\", # can omit if using the _sigh_ action\n          )",
-      "# You may provide multiple provisioning profiles if the application contains nested\n          # applications or app extensions, which need their own provisioning profile.\n          # You can do so by passing an array of provisioning profile strings or a hash\n          # that associates provisioning profile values to bundle identifier keys.\n          resign(\n            ipa: \"path/to/ipa\", # can omit if using the `ipa` action\n            signing_identity: \"iPhone Distribution: Luka Mirosevic (0123456789)\",\n            provisioning_profile: {\n              \"com.example.awesome-app\" => \"path/to/profile\",\n              \"com.example.awesome-app.app-extension\" => \"path/to/app-extension/profile\"\n            }\n          )"
+      "# You may provide multiple provisioning profiles if the application contains nested\n          # applications or app extensions, which need their own provisioning profile.\n          # You can do so by passing an array of provisioning profile strings or a hash\n          # that associates provisioning profile values to bundle identifier keys.\n          resign(\n            ipa: \"path/to/ipa\", # can omit if using the `ipa` action\n            signing_identity: \"iPhone Distribution: Luka Mirosevic (0123456789)\",\n            provisioning_profile: {\n              \"com.example.awesome-app\" => \"path/to/profile\",\n              \"com.example.awesome-app.app-extension\" => \"path/to/app-extension/profile\"\n            }\n          )",
+      "# Nested applications and app extensions can also get their own entitlements\n          resign(\n            ipa: \"path/to/ipa\",\n            signing_identity: \"iPhone Distribution: Luka Mirosevic (0123456789)\",\n            provisioning_profile: {\n              \"com.example.awesome-app\" => \"path/to/profile\",\n              \"com.example.awesome-app.app-extension\" => \"path/to/app-extension/profile\"\n            },\n            entitlements: {\n              \"com.example.awesome-app\" => \"path/to/app.entitlements\",\n              \"com.example.awesome-app.app-extension\" => \"path/to/app-extension.entitlements\"\n            }\n          )"
     ],
     "aliases": [
 
@@ -21914,7 +22536,7 @@
         "env_name": "SCAN_PRELAUNCH_SIMULATOR",
         "description": "Enabling this option will launch the first simulator prior to calling any xcodebuild command",
         "data_type": "Fastlane::Boolean",
-        "default_value": null,
+        "default_value": "false",
         "optional": true,
         "sensitive": false,
         "conflicting_options": null
@@ -22132,7 +22754,7 @@
       {
         "key": "include_simulator_logs",
         "env_name": "SCAN_INCLUDE_SIMULATOR_LOGS",
-        "description": "If the logs generated by the app (e.g. using NSLog, perror, etc.) in the Simulator should be written to the output_directory",
+        "description": "If the logs generated by the app (e.g. using NSLog, perror, etc.) in the Simulator should be written to the output_directory. Valid values are: true, on-failure to write them only when the tests fail, and false",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": true,
@@ -22173,6 +22795,16 @@
         "key": "force_legacy_xcresulttool",
         "env_name": "",
         "description": "Force the use of the '--legacy' flag for xcresulttool instead of using the new commands",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "flatten_nested_testsuites",
+        "env_name": "",
+        "description": "Write each test target as one <testsuite> in the JUnit report (if not using xcpretty), not nested ones per test suite; the nesting stays in each test case's classname, as the path of Swift type names (e.g. UserTests.RegistrationTests.EmailTests). No effect with force_legacy_xcresulttool, whose report is already flat",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -22588,7 +23220,7 @@
       {
         "key": "disallow_xcodebuild_settings_lookup",
         "env_name": "SCAN_DISALLOW_XCODEBUILD_SETTINGS_LOOKUP",
-        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually",
+        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error says what to set instead",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -23089,7 +23721,7 @@
         "env_name": "SCAN_PRELAUNCH_SIMULATOR",
         "description": "Enabling this option will launch the first simulator prior to calling any xcodebuild command",
         "data_type": "Fastlane::Boolean",
-        "default_value": null,
+        "default_value": "false",
         "optional": true,
         "sensitive": false,
         "conflicting_options": null
@@ -23307,7 +23939,7 @@
       {
         "key": "include_simulator_logs",
         "env_name": "SCAN_INCLUDE_SIMULATOR_LOGS",
-        "description": "If the logs generated by the app (e.g. using NSLog, perror, etc.) in the Simulator should be written to the output_directory",
+        "description": "If the logs generated by the app (e.g. using NSLog, perror, etc.) in the Simulator should be written to the output_directory. Valid values are: true, on-failure to write them only when the tests fail, and false",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": true,
@@ -23348,6 +23980,16 @@
         "key": "force_legacy_xcresulttool",
         "env_name": "",
         "description": "Force the use of the '--legacy' flag for xcresulttool instead of using the new commands",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "flatten_nested_testsuites",
+        "env_name": "",
+        "description": "Write each test target as one <testsuite> in the JUnit report (if not using xcpretty), not nested ones per test suite; the nesting stays in each test case's classname, as the path of Swift type names (e.g. UserTests.RegistrationTests.EmailTests). No effect with force_legacy_xcresulttool, whose report is already flat",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -23763,7 +24405,7 @@
       {
         "key": "disallow_xcodebuild_settings_lookup",
         "env_name": "SCAN_DISALLOW_XCODEBUILD_SETTINGS_LOOKUP",
-        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually",
+        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error says what to set instead",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -24036,6 +24678,16 @@
         "conflicting_options": null
       },
       {
+        "key": "report_only",
+        "env_name": "SCREENGRAB_REPORT_ONLY",
+        "description": "Only generate the HTML summary from the screenshots in output_directory, without running the tests",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "app_package_name",
         "env_name": "SCREENGRAB_APP_PACKAGE_NAME",
         "description": "The package name of the app under test (e.g. com.yourcompany.yourapp)",
@@ -24148,7 +24800,7 @@
       {
         "key": "device_type",
         "env_name": "SCREENGRAB_DEVICE_TYPE",
-        "description": "Type of device used for screenshots. Matches Google Play Types (phone, sevenInch, tenInch, tv, wear)",
+        "description": "Type of device used for screenshots. Matches Google Play Types (phone, sevenInch, tenInch, tv, wear); inferred from the device when not explicitly set",
         "data_type": "String",
         "default_value": "phone",
         "optional": false,
@@ -25705,7 +26357,7 @@
       {
         "key": "proj",
         "env_name": "FL_SLATHER_PROJ",
-        "description": "The project file that slather looks at",
+        "description": "The project file that slather looks at. Leave it out for a Swift package (since slather 2.8.6)",
         "data_type": "String",
         "default_value": null,
         "optional": true,
@@ -26162,6 +26814,16 @@
         "conflicting_options": null
       },
       {
+        "key": "report_only",
+        "env_name": "SNAPSHOT_REPORT_ONLY",
+        "description": "Only generate the HTML summary from the screenshots in output_directory, without running the UI tests",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "skip_helper_version_check",
         "env_name": "SNAPSHOT_SKIP_SKIP_HELPER_VERSION_CHECK",
         "description": "Do not check for most recent SnapshotHelper code",
@@ -26384,7 +27046,7 @@
       {
         "key": "result_bundle",
         "env_name": "SNAPSHOT_RESULT_BUNDLE",
-        "description": "Should an Xcode result bundle be generated in the output directory",
+        "description": "Should an Xcode result bundle be generated in the output directory (always on macOS, where the screenshots come from it)",
         "data_type": null,
         "default_value": "false",
         "optional": true,
@@ -26414,7 +27076,7 @@
       {
         "key": "concurrent_simulators",
         "env_name": "SNAPSHOT_EXECUTE_CONCURRENT_SIMULATORS",
-        "description": "Take snapshots on multiple simulators concurrently. Note: This option is only applicable when running against Xcode 9",
+        "description": "Take snapshots on multiple simulators concurrently",
         "data_type": null,
         "default_value": "true",
         "optional": false,
@@ -26464,7 +27126,7 @@
       {
         "key": "disallow_xcodebuild_settings_lookup",
         "env_name": "SNAPSHOT_DISALLOW_XCODEBUILD_SETTINGS_LOOKUP",
-        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually",
+        "description": "Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error says what to set instead",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -27783,6 +28445,16 @@
         "conflicting_options": null
       },
       {
+        "key": "clear_missing_screenshot_types",
+        "env_name": "SUPPLY_CLEAR_MISSING_SCREENSHOT_TYPES",
+        "description": "Screenshot types to delete from Google Play for a language that has no local screenshots of that type (phoneScreenshots, sevenInchScreenshots, tenInchScreenshots, tvScreenshots, wearScreenshots)",
+        "data_type": "Array",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "track_promote_to",
         "env_name": "SUPPLY_TRACK_PROMOTE_TO",
         "description": "The track to promote to. The default available tracks are: production, beta, alpha, internal",
@@ -28188,7 +28860,7 @@
       {
         "key": "type",
         "env_name": "MATCH_TYPE",
-        "description": "Define the profile type, can be appstore, adhoc, development, enterprise, developer_id, mac_installer_distribution, developer_id_installer",
+        "description": "Define the profile type, can be appstore, adhoc, development, enterprise, developer_id, mac_installer_distribution, developer_id_installer, pass_type_id",
         "data_type": "String",
         "default_value": "development",
         "optional": false,
@@ -28649,6 +29321,16 @@
         "conflicting_options": null
       },
       {
+        "key": "renew_certs_days_before_expiry",
+        "env_name": "MATCH_RENEW_CERTS_DAYS_BEFORE_EXPIRY",
+        "description": "With `renew_expired_certs`, also renew a certificate that expires within this many days",
+        "data_type": "Integer",
+        "default_value": "0",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "skip_confirmation",
         "env_name": "MATCH_SKIP_CONFIRMATION",
         "description": "Disables confirmation prompts during nuke, answering them with yes",
@@ -28755,6 +29437,36 @@
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "import_certificate_file_path",
+        "env_name": "MATCH_IMPORT_CERTIFICATE_FILE_PATH",
+        "description": "File path of the certificate (.cer) to be imported. Only works with match import action",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "import_certificate_private_key_file_path",
+        "env_name": "MATCH_IMPORT_CERTIFICATE_PRIVATE_KEY_FILE_PATH",
+        "description": "File path of the certificate's private key (.p12) to be imported. Only works with match import action",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "import_provisioning_profile_file_path",
+        "env_name": "MATCH_IMPORT_PROVISIONING_PROFILE_FILE_PATH",
+        "description": "File path of the provisioning profile (.mobileprovision or .provisionprofile) to be imported. Only works with match import action",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
         "sensitive": false,
         "conflicting_options": null
       },
@@ -28907,6 +29619,7 @@
         "optional": true,
         "sensitive": false,
         "conflicting_options": [
+          "aab",
           "apk"
         ]
       },
@@ -28919,6 +29632,20 @@
         "optional": true,
         "sensitive": false,
         "conflicting_options": [
+          "aab",
+          "ipa"
+        ]
+      },
+      {
+        "key": "aab",
+        "env_name": "TESTFAIRY_AAB_PATH",
+        "description": "Path to your AAB file for Android",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "apk",
           "ipa"
         ]
       },
@@ -29091,7 +29818,8 @@
     "return_type": "",
     "examples": [
       "testfairy(\n            api_key: \"...\",\n            ipa: \"./ipa_file.ipa\",\n            comment: \"Build #{lane_context[SharedValues::BUILD_NUMBER]}\",\n          )",
-      "testfairy(\n            api_key: \"...\",\n            apk: \"../build/app/outputs/apk/qa/release/app-qa-release.apk\",\n            comment: \"Build #{lane_context[SharedValues::BUILD_NUMBER]}\",\n           )"
+      "testfairy(\n            api_key: \"...\",\n            apk: \"../build/app/outputs/apk/qa/release/app-qa-release.apk\",\n            comment: \"Build #{lane_context[SharedValues::BUILD_NUMBER]}\",\n           )",
+      "testfairy(\n            api_key: \"...\",\n            aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],\n            comment: \"Build #{lane_context[SharedValues::BUILD_NUMBER]}\",\n          )"
     ],
     "aliases": [
 
@@ -29445,7 +30173,7 @@
       {
         "key": "groups",
         "env_name": "PILOT_GROUPS",
-        "description": "Associate tester to one group or more by group name / group id. E.g. `-g \"Team 1\",\"a06cf5b5-95a9-4beb-88c6-f22bd6b3f7a2\"` This is required when `distribute_external` option is set to true or when we want to add a tester to one or more external testing groups ",
+        "description": "Groups, by name or id, to distribute the build to, or to add the tester to. E.g. `-g \"Team 1\",\"a06cf5b5-95a9-4beb-88c6-f22bd6b3f7a2\"`. Required when `distribute_external` is true. A build still processing isn't distributed when `skip_waiting_for_build_processing` is used",
         "data_type": "Array",
         "default_value": null,
         "optional": true,
@@ -29672,6 +30400,16 @@
         "env_name": "TRAINER_OUTPUT_REMOVE_RETRY_ATTEMPTS",
         "description": "Doesn't include retry attempts in the output",
         "data_type": null,
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "flatten_nested_testsuites",
+        "env_name": "TRAINER_FLATTEN_NESTED_TESTSUITES",
+        "description": "Write each test target as one <testsuite> instead of nesting a <testsuite> per test suite; the nesting stays in each test case's classname, as the path of Swift type names (e.g. UserTests.RegistrationTests.EmailTests). No effect with force_legacy_xcresulttool, whose report is already flat",
+        "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
         "sensitive": false,
@@ -31176,6 +31914,16 @@
         "conflicting_options": null
       },
       {
+        "key": "derived_data_path",
+        "env_name": "FL_UPLOAD_SYMBOLS_TO_CRASHLYTICS_DERIVED_DATA_PATH",
+        "description": "The derived data folder to look for upload-symbols in when Crashlytics comes from Swift Package Manager, if not Xcode's",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "platform",
         "env_name": "FL_UPLOAD_SYMBOLS_TO_CRASHLYTICS_PLATFORM",
         "description": "The platform of the app (ios, appletvos, mac)",
@@ -31377,6 +32125,16 @@
         "conflicting_options": null
       },
       {
+        "key": "custom_product_page_id",
+        "env_name": "DELIVER_CUSTOM_PRODUCT_PAGE_ID",
+        "description": "The ID of a Custom Product Page ('Product Page ID' in App Store Connect) to upload the screenshots to. Only the screenshots are uploaded: metadata, binary and submission are skipped",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "app_identifier",
         "env_name": "DELIVER_APP_IDENTIFIER",
         "description": "The bundle identifier of your app",
@@ -31504,6 +32262,29 @@
         "conflicting_options": null
       },
       {
+        "key": "creative_assets",
+        "env_name": "",
+        "description": "Creative image placements, each with locale, path, placement_type and placement_group",
+        "data_type": "Array",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "edit_live",
+          "use_live_version"
+        ]
+      },
+      {
+        "key": "overwrite_creative_assets",
+        "env_name": "",
+        "description": "Replace existing creative asset placements for the explicitly configured targets",
+        "data_type": "Fastlane::Boolean",
+        "default_value": "false",
+        "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
         "key": "app_previews_path",
         "env_name": "DELIVER_APP_PREVIEWS_PATH",
         "description": "Path to the folder containing localized App Preview videos",
@@ -31576,7 +32357,7 @@
       {
         "key": "force",
         "env_name": "DELIVER_FORCE",
-        "description": "Skip verification of HTML preview file",
+        "description": "Skip verification of HTML preview file or overwrite existing metadata without prompt (download_metadata)",
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
@@ -31698,8 +32479,57 @@
       {
         "key": "price_tier",
         "env_name": "DELIVER_PRICE_TIER",
-        "description": "The price tier of this application",
+        "description": "Set 0 for a free app. For paid apps use price or price_point_id",
         "data_type": "Integer",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "price",
+          "price_point_id"
+        ]
+      },
+      {
+        "key": "price",
+        "env_name": "DELIVER_PRICE",
+        "description": "Immediate customer price as a decimal string in the base territory's currency, such as '0.99' for USA",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "price_tier",
+          "price_point_id"
+        ]
+      },
+      {
+        "key": "price_point_id",
+        "env_name": "DELIVER_PRICE_POINT_ID",
+        "description": "App-specific App Store Connect price point ID in the base territory",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": [
+          "price_tier",
+          "price"
+        ]
+      },
+      {
+        "key": "price_base_territory",
+        "env_name": "DELIVER_PRICE_BASE_TERRITORY",
+        "description": "Pricing base territory ID, such as USA. Uses the existing base territory, or USA for initial pricing",
+        "data_type": "String",
+        "default_value": null,
+        "optional": true,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "initial_availability_territories",
+        "env_name": "DELIVER_INITIAL_AVAILABILITY_TERRITORIES",
+        "description": "Storefront IDs (such as USA) to enable on an app with no availability configured. Does not edit existing availability",
+        "data_type": "Array",
         "default_value": null,
         "optional": true,
         "sensitive": false,
@@ -32390,6 +33220,16 @@
         "data_type": "Fastlane::Boolean",
         "default_value": "false",
         "optional": false,
+        "sensitive": false,
+        "conflicting_options": null
+      },
+      {
+        "key": "clear_missing_screenshot_types",
+        "env_name": "SUPPLY_CLEAR_MISSING_SCREENSHOT_TYPES",
+        "description": "Screenshot types to delete from Google Play for a language that has no local screenshots of that type (phoneScreenshots, sevenInchScreenshots, tenInchScreenshots, tvScreenshots, wearScreenshots)",
+        "data_type": "Array",
+        "default_value": null,
+        "optional": true,
         "sensitive": false,
         "conflicting_options": null
       },
@@ -33091,7 +33931,7 @@
       {
         "key": "groups",
         "env_name": "PILOT_GROUPS",
-        "description": "Associate tester to one group or more by group name / group id. E.g. `-g \"Team 1\",\"a06cf5b5-95a9-4beb-88c6-f22bd6b3f7a2\"` This is required when `distribute_external` option is set to true or when we want to add a tester to one or more external testing groups ",
+        "description": "Groups, by name or id, to distribute the build to, or to add the tester to. E.g. `-g \"Team 1\",\"a06cf5b5-95a9-4beb-88c6-f22bd6b3f7a2\"`. Required when `distribute_external` is true. A build still processing isn't distributed when `skip_waiting_for_build_processing` is used",
         "data_type": "Array",
         "default_value": null,
         "optional": true,

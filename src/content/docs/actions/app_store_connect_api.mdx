@@ -1,0 +1,77 @@
+---
+title: "app_store_connect_api"
+description: "Send one App Store Connect API request and return Apple's JSON response"
+---
+
+<div class="action-metadata-card">
+  <div class="metadata-row">
+    <span class="platform-chip chip-ios">
+      <span class="chip-icon"><svg class="platform-svg-inline ios-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.88c.67-.82 1.13-1.96.99-3.11-.99.04-2.16.66-2.85 1.47-.6.7-1.13 1.83-.98 2.96 1.1.09 2.19-.53 2.84-1.32"/></svg></span>
+      <span class="chip-label">iOS & Apple</span>
+    </span>
+    <span class="category-badge">Category: <code>app_store_connect</code></span>
+    <a href="/fastlane-handbook/actions-by-platform/#ios" class="catalog-link">Platform Catalog &rarr;</a>
+  </div>
+  <div class="audience-row">
+    <span class="audience-label">Target Audience:</span>
+    <span class="audience-text">Apple platform developers (iOS, iPadOS, macOS, Xcode, TestFlight, App Store Connect)</span>
+  </div>
+</div>
+
+<div class="community-disclaimer">
+  <strong>Community Action Reference</strong>: Inspected directly from Fastlane core ruby gem definitions.
+</div>
+
+**Supported Platforms:** `ios`, `mac`
+
+> Send one App Store Connect API request and return Apple's JSON response
+
+## Details
+
+Calls any App Store Connect API endpoint, including those _spaceship_ has no model for. Uses the API key from `api_key`, `api_key_path` or an earlier `app_store_connect_api_key`, else the Apple ID session. The same request is available from the command line as `fastlane spaceship api`.
+
+## Parameters & Options
+
+Total options available: **8**
+
+| Key | Type | Env Variable | Default | Required | Description |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| `http_method` | `String` | `-` | `GET` | **Yes** | The HTTP method: GET, POST, PATCH or DELETE |
+| `path` | `String` | `-` | `-` | **Yes** | The request path with its query, e.g. /v1/apps?limit=200 |
+| `body` | `Hash` | `-` | `-` | No | The JSON request body, for POST and PATCH |
+| `paginate` | `Fastlane::Boolean` | `-` | `false` | **Yes** | Follow links.next and return all pages as one response (GET only) |
+| `error_handlers` | `Hash` | `-` | `&#123;&#125;` | **Yes** | Procs called with the result for error statuses, by status code or '*' for any other; without one, an error status fails the lane |
+| `api_key_path` | `String` | `APP_STORE_CONNECT_API_KEY_PATH` | `-` | No | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) |
+| `api_key` | `Hash` | `APP_STORE_CONNECT_API_KEY` | `-` | No | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) |
+| `username` | `String` | `-` | `-` | No | Your Apple ID, when no API key is given. Defaults to the Appfile's apple_id |
+
+
+## Examples
+
+```ruby
+app_store_connect_api_key(key_id: "D383SF739", issuer_id: "6053b7fe-68a8-4acb-89be-165aa6465141", key_filepath: "./AuthKey_D383SF739.p8")
+apps = app_store_connect_api(path: "/v1/apps?limit=200", paginate: true) # apps[:json]["data"] lists every app
+```
+
+```ruby
+group = app_store_connect_api(
+  path: "/v1/betaGroups/123",
+  error_handlers: { 404 => proc { |result| UI.message("No such group") } }
+)
+```
+
+```ruby
+app_store_connect_api(
+  http_method: "PATCH",
+  path: "/v1/betaGroups/123",
+  body: { data: { type: "betaGroups", id: "123", attributes: { name: "QA" } } },
+  api_key_path: "fastlane/api_key.json"
+)
+```
+
+
+## Source & Upstream
+
+- **Gem Action**: `app_store_connect_api.rb`
+- **Upstream Source**: [Inspect Ruby Implementation on GitHub](https://github.com/fastlane/fastlane/blob/master/fastlane/lib/fastlane/actions/app_store_connect_api.rb)
+- **Authors**: `lacostej`

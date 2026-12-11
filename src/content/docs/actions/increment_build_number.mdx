@@ -26,6 +26,9 @@ description: "Increment the build number of your project"
 
 > Increment the build number of your project
 
+## Details
+
+Set up your Xcode project first, if you haven't already: in your target's Build Settings, set _Current Project Version_ to a number, such as `1`. Apple's setup also sets _Versioning System_ to _Apple Generic_, which this action doesn't need. Run `man agvtool` for details on the tool this action uses. Apple's guide, [QA1827](https://developer.apple.com/library/archive/qa/qa1827/_index.html), is archived and shows older versions of Xcode.
 
 ## Parameters & Options
 
@@ -33,7 +36,7 @@ Total options available: **3**
 
 | Key | Type | Env Variable | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| `build_number` | `String` | `FL_BUILD_NUMBER_BUILD_NUMBER` | `-` | No | Change to a specific version. When you provide this parameter, Apple Generic Versioning does not have to be enabled |
+| `build_number` | `String` | `FL_BUILD_NUMBER_BUILD_NUMBER` | `-` | No | Change to a specific version. When you provide this parameter, Current Project Version does not have to be set |
 | `skip_info_plist` | `Fastlane::Boolean` | `FL_BUILD_NUMBER_SKIP_INFO_PLIST` | `false` | **Yes** | Don't update Info.plist files when updating the build version |
 | `xcodeproj` | `String` | `FL_BUILD_NUMBER_PROJECT` | `-` | No | optional, you must specify the path to your main Xcode project if it is not in the project root directory |
 

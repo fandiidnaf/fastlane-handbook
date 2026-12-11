@@ -29,7 +29,7 @@ description: "Alias for the `capture_android_screenshots` action"
 
 ## Parameters & Options
 
-Total options available: **22**
+Total options available: **23**
 
 | Key | Type | Env Variable | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -39,6 +39,7 @@ Total options available: **22**
 | `clear_previous_screenshots` | `Fastlane::Boolean` | `SCREENGRAB_CLEAR_PREVIOUS_SCREENSHOTS` | `false` | **Yes** | Enabling this option will automatically clear previously generated screenshots before running screengrab |
 | `output_directory` | `String` | `SCREENGRAB_OUTPUT_DIRECTORY` | `fastlane/metadata/android` | **Yes** | The directory where to store the screenshots |
 | `skip_open_summary` | `Fastlane::Boolean` | `SCREENGRAB_SKIP_OPEN_SUMMARY` | `false` | **Yes** | Don't open the summary after running _screengrab_ |
+| `report_only` | `Fastlane::Boolean` | `SCREENGRAB_REPORT_ONLY` | `false` | **Yes** | Only generate the HTML summary from the screenshots in output_directory, without running the tests |
 | `app_package_name` | `String` | `SCREENGRAB_APP_PACKAGE_NAME` | `-` | **Yes** | The package name of the app under test (e.g. com.yourcompany.yourapp) |
 | `tests_package_name` | `String` | `SCREENGRAB_TESTS_PACKAGE_NAME` | `-` | No | The package name of the tests bundle (e.g. com.yourcompany.yourapp.test) |
 | `use_tests_in_packages` | `Array` | `SCREENGRAB_USE_TESTS_IN_PACKAGES` | `-` | No | Only run tests in these Java packages |
@@ -50,7 +51,7 @@ Total options available: **22**
 | `app_apk_path` | `String` | `SCREENGRAB_APP_APK_PATH` | `-` | No | The path to the APK for the app under test |
 | `tests_apk_path` | `String` | `SCREENGRAB_TESTS_APK_PATH` | `-` | No | The path to the APK for the tests bundle |
 | `specific_device` | `String` | `SCREENGRAB_SPECIFIC_DEVICE` | `-` | No | Use the device or emulator with the given serial number or qualifier |
-| `device_type` | `String` | `SCREENGRAB_DEVICE_TYPE` | `phone` | **Yes** | Type of device used for screenshots. Matches Google Play Types (phone, sevenInch, tenInch, tv, wear) |
+| `device_type` | `String` | `SCREENGRAB_DEVICE_TYPE` | `phone` | **Yes** | Type of device used for screenshots. Matches Google Play Types (phone, sevenInch, tenInch, tv, wear); inferred from the device when not explicitly set |
 | `exit_on_test_failure` | `Fastlane::Boolean` | `EXIT_ON_TEST_FAILURE` | `true` | **Yes** | Whether or not to exit Screengrab on test failure. Exiting on failure will not copy screenshots to local machine nor open screenshots summary |
 | `reinstall_app` | `Fastlane::Boolean` | `SCREENGRAB_REINSTALL_APP` | `false` | **Yes** | Enabling this option will automatically uninstall the application before running it |
 | `use_timestamp_suffix` | `Fastlane::Boolean` | `SCREENGRAB_USE_TIMESTAMP_SUFFIX` | `true` | **Yes** | Add timestamp suffix to screenshot filename |

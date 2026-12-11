@@ -1,10 +1,10 @@
 {
-  "fastlane_version": "2.242.0",
-  "min_ruby_version": ">= 3.2.0",
+  "fastlane_version": "2.243.0",
+  "min_ruby_version": ">= 3.3.0",
   "recommended_ruby_version": ">= 3.3.0",
-  "extracted_at": "2026-12-10T17:42:06Z",
-  "total_actions": 237,
-  "active_actions": 222,
+  "extracted_at": "2026-12-11T18:57:29Z",
+  "total_actions": 239,
+  "active_actions": 224,
   "deprecated_actions": 15,
   "upstream_repo": "https://github.com/fastlane/fastlane",
   "rubygems_url": "https://rubygems.org/gems/fastlane"

@@ -37,13 +37,14 @@ If your account is on multiple teams and you need to tell the transporter which 
 
 ## Parameters & Options
 
-Total options available: **76**
+Total options available: **83**
 
 | Key | Type | Env Variable | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | `api_key_path` | `String` | `-` | `-` | No | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) |
 | `api_key` | `Hash` | `-` | `-` | No | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) |
 | `username` | `String` | `DELIVER_USERNAME` | `-` | No | Your Apple ID Username |
+| `custom_product_page_id` | `String` | `DELIVER_CUSTOM_PRODUCT_PAGE_ID` | `-` | No | The ID of a Custom Product Page ('Product Page ID' in App Store Connect) to upload the screenshots to. Only the screenshots are uploaded: metadata, binary and submission are skipped |
 | `app_identifier` | `String` | `DELIVER_APP_IDENTIFIER` | `-` | No | The bundle identifier of your app |
 | `app_version` | `String` | `DELIVER_APP_VERSION` | `-` | No | The version that should be edited or created |
 | `ipa` | `String` | `DELIVER_IPA_PATH` | `-` | No | Path to your ipa file |
@@ -56,6 +57,8 @@ Total options available: **76**
 | `screenshots_path` | `String` | `DELIVER_SCREENSHOTS_PATH` | `-` | No | Path to the folder containing the screenshots |
 | `app_clip_header_images_path` | `String` | `DELIVER_APP_CLIP_HEADER_IMAGES_PATH` | `-` | No | Path to the folder containing the app clip header images |
 | `app_clip_default_experience_metadata_path` | `String` | `DELIVER_APP_CLIP_DEFAULT_EXPERIENCE_METADATA_PATH` | `-` | No | Path to the folder containing the app clip default experience metadata |
+| `creative_assets` | `Array` | `-` | `-` | No | Creative image placements, each with locale, path, placement_type and placement_group |
+| `overwrite_creative_assets` | `Fastlane::Boolean` | `-` | `false` | **Yes** | Replace existing creative asset placements for the explicitly configured targets |
 | `app_previews_path` | `String` | `DELIVER_APP_PREVIEWS_PATH` | `-` | No | Path to the folder containing localized App Preview videos |
 | `preview_frame_time_code` | `String` | `DELIVER_PREVIEW_FRAME_TIME_CODE` | `00:00:05:00` | No | Time code for the App Preview still frame written as hour:minute:second:centisecond (e.g. 00:00:00:01) |
 | `overwrite_preview_videos` | `Fastlane::Boolean` | `DELIVER_OVERWRITE_PREVIEW_VIDEOS` | `false` | **Yes** | Clear all previously uploaded App Preview videos before uploading the new ones |
@@ -63,7 +66,7 @@ Total options available: **76**
 | `skip_screenshots` | `Fastlane::Boolean` | `DELIVER_SKIP_SCREENSHOTS` | `false` | **Yes** | Don't upload the screenshots |
 | `skip_metadata` | `Fastlane::Boolean` | `DELIVER_SKIP_METADATA` | `false` | **Yes** | Don't upload the metadata (e.g. title, description). This will still upload screenshots |
 | `skip_app_version_update` | `Fastlane::Boolean` | `DELIVER_SKIP_APP_VERSION_UPDATE` | `false` | **Yes** | Don’t create or update the app version that is being prepared for submission |
-| `force` | `Fastlane::Boolean` | `DELIVER_FORCE` | `false` | **Yes** | Skip verification of HTML preview file |
+| `force` | `Fastlane::Boolean` | `DELIVER_FORCE` | `false` | **Yes** | Skip verification of HTML preview file or overwrite existing metadata without prompt (download_metadata) |
 | `overwrite_screenshots` | `Fastlane::Boolean` | `DELIVER_OVERWRITE_SCREENSHOTS` | `false` | **Yes** | Clear all previously uploaded screenshots before uploading the new ones |
 | `screenshot_processing_timeout` | `Integer` | `DELIVER_SCREENSHOT_PROCESSING_TIMEOUT` | `3600` | **Yes** | Timeout in seconds to wait before considering screenshot processing as failed, used to handle cases where uploads to the App Store are stuck in processing |
 | `sync_screenshots` | `Fastlane::Boolean` | `DELIVER_SYNC_SCREENSHOTS` | `false` | **Yes** | Sync screenshots with local ones. This is currently beta option so set true to 'FASTLANE_ENABLE_BETA_DELIVER_SYNC_SCREENSHOTS' environment variable as well |
@@ -75,7 +78,11 @@ Total options available: **76**
 | `auto_release_date` | `Integer` | `DELIVER_AUTO_RELEASE_DATE` | `-` | No | Date in milliseconds for automatically releasing on pending approval (Cannot be used together with `automatic_release`) |
 | `phased_release` | `Fastlane::Boolean` | `DELIVER_PHASED_RELEASE` | `false` | No | Enable the phased release feature of iTC |
 | `reset_ratings` | `Fastlane::Boolean` | `DELIVER_RESET_RATINGS` | `false` | No | Reset the summary rating when you release a new version of the application |
-| `price_tier` | `Integer` | `DELIVER_PRICE_TIER` | `-` | No | The price tier of this application |
+| `price_tier` | `Integer` | `DELIVER_PRICE_TIER` | `-` | No | Set 0 for a free app. For paid apps use price or price_point_id |
+| `price` | `String` | `DELIVER_PRICE` | `-` | No | Immediate customer price as a decimal string in the base territory's currency, such as '0.99' for USA |
+| `price_point_id` | `String` | `DELIVER_PRICE_POINT_ID` | `-` | No | App-specific App Store Connect price point ID in the base territory |
+| `price_base_territory` | `String` | `DELIVER_PRICE_BASE_TERRITORY` | `-` | No | Pricing base territory ID, such as USA. Uses the existing base territory, or USA for initial pricing |
+| `initial_availability_territories` | `Array` | `DELIVER_INITIAL_AVAILABILITY_TERRITORIES` | `-` | No | Storefront IDs (such as USA) to enable on an app with no availability configured. Does not edit existing availability |
 | `app_rating_config_path` | `String` | `DELIVER_APP_RATING_CONFIG_PATH` | `-` | No | Path to the app rating's config |
 | `submission_information` | `Hash` | `-` | `-` | No | Extra information for the submission (e.g. compliance specifications) |
 | `team_id` | `String` | `DELIVER_TEAM_ID` | `-` | No | The ID of your App Store Connect team if you're in multiple teams |
