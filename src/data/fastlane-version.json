@@ -2,7 +2,7 @@
   "fastlane_version": "2.243.0",
   "min_ruby_version": ">= 3.3.0",
   "recommended_ruby_version": ">= 3.3.0",
-  "extracted_at": "2026-12-11T18:57:29Z",
+  "extracted_at": "2026-12-12T17:39:03Z",
   "total_actions": 239,
   "active_actions": 224,
   "deprecated_actions": 15,
