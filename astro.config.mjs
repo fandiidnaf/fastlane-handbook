@@ -8,7 +8,7 @@ function rehypeExternalLinks() {
     function visit(node) {
       if (node.type === 'element' && node.tagName === 'a' && node.properties && node.properties.href) {
         const href = String(node.properties.href);
-        if (/^https?:\/\//i.test(href) && !href.includes('fandiidnaf.github.io/fastlane-handbook')) {
+        if (/^https?:\/\//i.test(href) && !href.includes('fandiidnaf.dev/oss/fastlane-handbook')) {
           node.properties.target = '_blank';
           node.properties.rel = ['noopener', 'noreferrer'];
         }
@@ -22,8 +22,8 @@ function rehypeExternalLinks() {
 }
 
 export default defineConfig({
-  site: 'https://fandiidnaf.github.io',
-  base: '/fastlane-handbook',
+  site: 'https://fandiidnaf.dev',
+  base: '/oss/fastlane-handbook',
   markdown: {
     rehypePlugins: [rehypeExternalLinks],
   },
@@ -45,6 +45,10 @@ export default defineConfig({
       },
       head: [
         {
+          tag: 'script',
+          content: `if (window.location.hostname === 'fandiidnaf.github.io') { var sub = window.location.pathname.replace(/^\\/fastlane-handbook\\/?/, ''); window.location.replace('https://fandiidnaf.dev/oss/fastlane-handbook/' + sub + window.location.search + window.location.hash); }`,
+        },
+        {
           tag: 'meta',
           attrs: {
             name: 'google-site-verification',
@@ -60,7 +64,7 @@ export default defineConfig({
             '@context': 'https://schema.org',
             '@type': 'WebSite',
             name: 'Fastlane Handbook',
-            url: 'https://fandiidnaf.github.io/fastlane-handbook/',
+            url: 'https://fandiidnaf.dev/oss/fastlane-handbook/',
             description: 'The independent, high-density field guide and complete reference for Fastlane mobile automation.',
             publisher: {
               '@type': 'Organization',
@@ -74,7 +78,7 @@ export default defineConfig({
           attrs: {
             rel: 'icon',
             type: 'image/svg+xml',
-            href: '/fastlane-handbook/favicon.svg?v=2',
+            href: '/oss/fastlane-handbook/favicon.svg?v=2',
           },
         },
         {

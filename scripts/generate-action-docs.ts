@@ -316,7 +316,7 @@ This action is marked as **DEPRECATED** in upstream Fastlane. It may no longer b
       <span class="chip-label">${group.badgeLabel}</span>
     </span>
     <span class="category-badge">Category: <code>${action.category}</code></span>
-    ${!isDep ? `<a href="/fastlane-handbook/actions-by-platform/#${group.id}" class="catalog-link">Platform Catalog &rarr;</a>` : ''}
+    ${!isDep ? `<a href="/oss/fastlane-handbook/actions-by-platform/#${group.id}" class="catalog-link">Platform Catalog &rarr;</a>` : ''}
   </div>
   <div class="audience-row">
     <span class="audience-label">Target Audience:</span>
@@ -443,7 +443,7 @@ for (const grp of groups) {
     const optCount = act.options ? act.options.length : 0;
     const optLabel = optCount === 0 ? '-' : `\`${optCount}\``;
     const upstreamLink = act.source_url ? `[Ruby Code](${act.source_url})` : '-';
-    catalogMarkdown += `| [\`${act.name}\`](/fastlane-handbook/actions/${act.name}/) | \`${act.category}\` | ${cleanDesc} | ${optLabel} | ${upstreamLink} |\n`;
+    catalogMarkdown += `| [\`${act.name}\`](/oss/fastlane-handbook/actions/${act.name}/) | \`${act.category}\` | ${cleanDesc} | ${optLabel} | ${upstreamLink} |\n`;
   }
 }
 

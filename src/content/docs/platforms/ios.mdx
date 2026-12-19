@@ -60,7 +60,7 @@ app_identifier(["com.example.myapp"])
 
 > [!TIP]
 > **Dynamic Bundle IDs & Apple Capabilities**:
-> If your project requires dynamically configuring Apple capabilities (Sign in with Apple, Push Notifications, App Groups, Universal Links) across multi-tenant flavors or app extensions, automate them via Spaceship without manual portal clicks. See [Programmatic Capabilities & Bundle IDs (Spaceship)](/fastlane-handbook/recipes/spaceship-bundle-id-capabilities/).
+> If your project requires dynamically configuring Apple capabilities (Sign in with Apple, Push Notifications, App Groups, Universal Links) across multi-tenant flavors or app extensions, automate them via Spaceship without manual portal clicks. See [Programmatic Capabilities & Bundle IDs (Spaceship)](/oss/fastlane-handbook/recipes/spaceship-bundle-id-capabilities/).
 
 
 ---
@@ -144,8 +144,8 @@ end
 
 | Action | Purpose | Primary Options |
 | :--- | :--- | :--- |
-| [`match`](/fastlane-handbook/actions/match/) | Sync certificates and provisioning profiles via encrypted Git | `type`, `readonly`, `app_identifier` |
-| [`build_app`](/fastlane-handbook/actions/build_app/) | Archives and exports `.ipa` using `xcodebuild` (*gym*) | `workspace`, `scheme`, `export_method` |
-| [`run_tests`](/fastlane-handbook/actions/run_tests/) | Runs unit/UI tests and parses test results (*scan*) | `workspace`, `scheme`, `devices` |
-| [`upload_to_testflight`](/fastlane-handbook/actions/upload_to_testflight/) | Distributes builds to TestFlight beta groups (*pilot*) | `skip_waiting_for_build_processing`, `changelog` |
-| [`upload_to_app_store`](/fastlane-handbook/actions/upload_to_app_store/) | Submits binary and store listings for App Store review (*deliver*) | `submit_for_review`, `force`, `metadata_path` |
+| [`match`](/oss/fastlane-handbook/actions/match/) | Sync certificates and provisioning profiles via encrypted Git | `type`, `readonly`, `app_identifier` |
+| [`build_app`](/oss/fastlane-handbook/actions/build_app/) | Archives and exports `.ipa` using `xcodebuild` (*gym*) | `workspace`, `scheme`, `export_method` |
+| [`run_tests`](/oss/fastlane-handbook/actions/run_tests/) | Runs unit/UI tests and parses test results (*scan*) | `workspace`, `scheme`, `devices` |
+| [`upload_to_testflight`](/oss/fastlane-handbook/actions/upload_to_testflight/) | Distributes builds to TestFlight beta groups (*pilot*) | `skip_waiting_for_build_processing`, `changelog` |
+| [`upload_to_app_store`](/oss/fastlane-handbook/actions/upload_to_app_store/) | Submits binary and store listings for App Store review (*deliver*) | `submit_for_review`, `force`, `metadata_path` |

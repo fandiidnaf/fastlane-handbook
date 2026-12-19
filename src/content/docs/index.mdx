@@ -6,15 +6,15 @@ hero:
   tagline: "Bridging Fastlane internals and modern mobile engineering. Complete parameter schemas, Ruby-free mental models, and production recipes across Android, iOS, Flutter, React Native, and framework-agnostic stacks."
   actions:
     - text: "Step-by-Step Roadmap"
-      link: "/fastlane-handbook/start/step-by-step-roadmap/"
+      link: "/oss/fastlane-handbook/start/step-by-step-roadmap/"
       icon: right-arrow
       variant: primary
     - text: "Explore Action Reference"
-      link: "/fastlane-handbook/actions/upload_to_play_store/"
+      link: "/oss/fastlane-handbook/actions/upload_to_play_store/"
       icon: document
       variant: secondary
     - text: "Ruby Rosetta Stone"
-      link: "/fastlane-handbook/rosetta-stone/ruby-for-mobile-devs/"
+      link: "/oss/fastlane-handbook/rosetta-stone/ruby-for-mobile-devs/"
       icon: star
       variant: minimal
 ---
@@ -36,35 +36,35 @@ import VersionBadgeStrip from '../../components/VersionBadgeStrip.astro';
     platform="android"
     title="Native Android"
     description="Kotlin, Java, and Gradle tasks (bundleRelease, assembleRelease), signing configs, and Google Play API deployment."
-    href="/fastlane-handbook/platforms/android/"
+    href="/oss/fastlane-handbook/platforms/android/"
   />
 
   <PlatformCard
     platform="ios"
     title="Native iOS"
     description="Swift, Xcode schemes, build configurations, code signing via match, TestFlight, and App Store Connect API keys (.p8)."
-    href="/fastlane-handbook/platforms/ios/"
+    href="/oss/fastlane-handbook/platforms/ios/"
   />
 
   <PlatformCard
     platform="flutter"
     title="Flutter"
     description="Dual-tier Fastlane orchestration (root + native), parsing pubspec.yaml versions, and compiling with --flavor."
-    href="/fastlane-handbook/platforms/flutter/"
+    href="/oss/fastlane-handbook/platforms/flutter/"
   />
 
   <PlatformCard
     platform="react-native"
     title="React Native"
     description="Managing Metro bundler caches, Hermes dSYMs symbolication, CocoaPods dependencies, and Gradle variants."
-    href="/fastlane-handbook/platforms/react-native/"
+    href="/oss/fastlane-handbook/platforms/react-native/"
   />
 
   <PlatformCard
     platform="agnostic"
     title="Framework-Agnostic"
     description="Kotlin Multiplatform (KMP), .NET MAUI, Unity, Capacitor, or custom CLI toolchains using artifact-first automation."
-    href="/fastlane-handbook/platforms/agnostic/"
+    href="/oss/fastlane-handbook/platforms/agnostic/"
   />
 </div>
 
@@ -76,25 +76,25 @@ import VersionBadgeStrip from '../../components/VersionBadgeStrip.astro';
   <Card title="Standard Single App" icon="rocket">
     For apps targeting a single bundle ID and linear release flow (Dev &rarr; Staging &rarr; Production). Clean, minimal, zero bloat.
     
-    [Single-App Pipeline &rarr;](/fastlane-handbook/architecture/single-app-pipeline/)
+    [Single-App Pipeline &rarr;](/oss/fastlane-handbook/architecture/single-app-pipeline/)
   </Card>
 
   <Card title="Flavors & Schemes" icon="seti:config">
     For multi-environment builds (dev/staging/prod) and multi-tenant applications using Android Product Flavors and iOS Schemes.
     
-    [Flavors & Schemes Guide &rarr;](/fastlane-handbook/architecture/flavors-and-schemes/)
+    [Flavors & Schemes Guide &rarr;](/oss/fastlane-handbook/architecture/flavors-and-schemes/)
   </Card>
 
   <Card title="Ruby Rosetta Stone" icon="pencil">
     Demystifying Ruby syntax for non-Ruby engineers: Symbols (`:key`), hashes, blocks (`do ... end`), and CLI parameter parsing.
     
-    [Ruby Rosetta Stone &rarr;](/fastlane-handbook/rosetta-stone/ruby-for-mobile-devs/)
+    [Ruby Rosetta Stone &rarr;](/oss/fastlane-handbook/rosetta-stone/ruby-for-mobile-devs/)
   </Card>
 
   <Card title="222+ Core Actions" icon="list-format">
     Every active action introspected directly from the Fastlane gem AST. Legacy deprecated actions are isolated in their own section.
     
-    [Browse Actions &rarr;](/fastlane-handbook/actions/upload_to_play_store/)
+    [Browse Actions &rarr;](/oss/fastlane-handbook/actions/upload_to_play_store/)
   </Card>
 </CardGrid>
 
