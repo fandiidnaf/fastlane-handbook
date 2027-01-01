@@ -3,8 +3,10 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import mermaid from 'astro-mermaid';
 
+/** @returns {(tree: any) => void} */
 function rehypeExternalLinks() {
   return (tree) => {
+    /** @param {any} node */
     function visit(node) {
       if (node.type === 'element' && node.tagName === 'a' && node.properties && node.properties.href) {
         const href = String(node.properties.href);
@@ -184,7 +186,7 @@ export default defineConfig({
         {
           label: 'Actions Directory',
           items: [
-            { label: '🧭 Catalog by Platform', slug: 'actions-by-platform' },
+            { label: 'Catalog by Platform', slug: 'actions-by-platform' },
           ],
         },
         {

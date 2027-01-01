@@ -44,6 +44,14 @@
   --sl-color-hairline-light: #d0d7de;
   --sl-color-hairline: #e1e4e8;
   --sl-color-text: #1f2328;
+  --sl-color-gray-1: #1f2328;
+  --sl-color-gray-2: #4b5563;
+  --sl-color-gray-3: #57606a;
+  --sl-color-gray-6: #eef1f5;
+}
+
+body {
+  overflow-x: clip;
 }
 
 /* Navbar glassmorphism */
@@ -53,24 +61,24 @@ header.header {
   border-bottom: 1px solid var(--sl-color-hairline-light);
 }
 
-/* Left Sidebar: Fix active item container & text contrast */
+/* Left Sidebar: Theme-aware crimson tint active state */
 .sidebar-content [aria-current='page'],
 .sidebar-content [aria-current='page']:hover,
-.sidebar-content [aria-current='page']:focus,
-[aria-current='page'] {
+.sidebar-content [aria-current='page']:focus {
   font-weight: 600 !important;
-  color: #ffffff !important;
-  background-color: #e11d48 !important;
+  color: var(--sl-color-accent-high) !important;
+  background-color: var(--sl-color-accent-low) !important;
   border-radius: 4px !important;
 }
 
 .sidebar-content [aria-current='page'] * {
-  color: #ffffff !important;
+  color: inherit !important;
 }
 
-/* Tactile button hover interactions */
+/* Tactile button interactions (zero halo glow) */
 .sl-link-button {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  border-radius: 6px !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
   font-weight: 600 !important;
 }
 
@@ -81,9 +89,9 @@ header.header {
 }
 
 .sl-link-button.primary:hover {
-  background-color: #f43f5e !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 4px 16px rgba(225, 29, 72, 0.45) !important;
+  background-color: #be123c !important;
+  transform: translateY(-1px) !important;
+  box-shadow: none !important;
 }
 
 .sl-link-button.secondary {
@@ -95,16 +103,15 @@ header.header {
 .sl-link-button.secondary:hover {
   border-color: var(--sl-color-text-accent) !important;
   color: var(--sl-color-text-accent) !important;
-  transform: translateY(-2px) !important;
-  background-color: rgba(244, 63, 94, 0.08) !important;
+  transform: translateY(-1px) !important;
+  background-color: var(--sl-color-accent-low) !important;
 }
 
 .sl-link-button.minimal:hover {
   color: var(--sl-color-text-accent) !important;
-  transform: translateY(-1px) !important;
 }
 
-/* Right Sidebar: Table of Contents (On this page) */
+/* Right Sidebar: Table of Contents (Theme-aware Light & Dark contrast) */
 starlight-toc {
   font-size: 0.8125rem !important;
 }
@@ -112,7 +119,7 @@ starlight-toc {
 starlight-toc a {
   color: var(--sl-color-gray-3) !important;
   transition: color 0.15s ease, border-left-color 0.15s ease !important;
-  border-left: 2px solid transparent !important;
+  border-left: 1px solid transparent !important;
   border-radius: 0 !important;
   padding-left: 0.75rem !important;
   line-height: 1.4 !important;
@@ -120,13 +127,13 @@ starlight-toc a {
 }
 
 starlight-toc a:hover {
-  color: var(--sl-color-white) !important;
+  color: var(--sl-color-text) !important;
 }
 
 starlight-toc a[aria-current='true'],
 starlight-toc a[aria-current='true']:hover {
-  color: var(--sl-color-white) !important; /* Pure white text for clear visibility in dark mode */
-  font-weight: 700 !important;
+  color: var(--sl-color-text-accent) !important;
+  font-weight: 600 !important;
   border-left: 2px solid var(--sl-color-text-accent) !important;
   background-color: transparent !important;
 }
