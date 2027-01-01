@@ -130,6 +130,25 @@ fastlane-handbook/
 
 ---
 
+## Local Verification (Loop Engineering)
+
+This repo uses `scripts/loop/verify.sh` (`fast` | `commit` | `full` | `status`) to run secret scanning, anti-suppression checks, site-base verification, shell/Ruby syntax checks, `src/data/*.json` validation, `tsc --noEmit`, `astro build`, and `dist/` smoke checks.
+
+Enable the shared Git hooks once per clone (on Windows, use Git Bash or WSL):
+
+```bash
+git config core.hooksPath .githooks
+bash scripts/loop/verify.sh status
+```
+
+Separated override flags (secret scanning is **never** disabled by lint/test flags):
+- `LOOP_ALLOW_SUPPRESS=1` — allow newly added lint/type suppressions only
+- `LOOP_ALLOW_TEST_REMOVAL=1` — allow test skips or net assertion deletions only
+- `LOOP_ALLOW_SECRET_FP=1` — last-resort override for verified secret false positives
+- `LOOP_SKIP=1` — temporarily skip local hooks (CI still enforces `verify.sh full`)
+
+---
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE) - Copyright (c) 2026 fandiidnaf and Fastlane Handbook Contributors.

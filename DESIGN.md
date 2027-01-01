@@ -8,18 +8,18 @@
 
 ### Palette & Tokens
 - **Canvas / Background**:
-  - Dark: `#090D16` (Deep aerospace carbon)
-  - Dark Elevated Surface: `#111827` (Card / sidebar / panel)
-  - Dark Border: `#1F2937`
-  - Light Canvas: `#F8FAFC`
+  - Dark: `#0D1117` (Deep aerospace carbon)
+  - Dark Elevated Surface: `#161B22` (Card / sidebar / panel)
+  - Dark Border: `#30363D` / `#21262D`
+  - Light Canvas: `#F6F8FA`
   - Light Surface: `#FFFFFF`
-  - Light Border: `#E2E8F0`
+  - Light Border: `#D0D7DE` / `#E1E4E8`
 - **Brand Accents**:
   - Rocket Crimson: `#E11D48` (Primary brand accent, interactive elements)
-  - Crimson Hover: `#F43F5E`
+  - Crimson Hover / Light Text: `#BE123C` (Light mode text `5.9:1+`) / `#FB7185` (Dark mode text `7.0:1+`)
   - Flight Amber: `#F59E0B` (Warning, deprecated tags, status indicators)
-  - Emerald Green: `#10B981` (Success, required parameters, return types)
-  - Cyan / Cobalt: `#06B6D4` (Environment variables, symbols)
+  - Emerald Green: `#047857` (light) / `#34D399` (dark) (Success, stable channel, return types)
+  - **Proxy constraint:** Keep `base: '/oss/fastlane-handbook'` in `astro.config.mjs` for Vercel rewrite compatibility.
 
 ### Typography
 - **Prose & Headings**: System sans (`ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`).
