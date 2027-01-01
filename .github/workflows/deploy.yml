@@ -39,8 +39,8 @@ jobs:
       - name: Install Dependencies
         run: bun install --frozen-lockfile
 
-      - name: Build Astro Starlight Site
-        run: bun run build
+      - name: Run Loop Verification Gate (full)
+        run: bash scripts/loop/verify.sh full
 
       - name: Upload GitHub Pages Artifact
         uses: actions/upload-pages-artifact@v5

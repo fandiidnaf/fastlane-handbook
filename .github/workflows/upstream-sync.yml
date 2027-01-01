@@ -68,6 +68,9 @@ jobs:
           ruby scripts/extract-actions.rb
           bun run scripts/generate-action-docs.ts
 
+      - name: Verify Generated Data & Build
+        run: bash scripts/loop/verify.sh full
+
       - name: Check for Changes
         id: git-check
         run: |
